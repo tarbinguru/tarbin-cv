@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="my" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TK · Tech Profile & CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #e7e5df;
+      --paper: #f7f5f0;
+      --panel: #efece4;
+      --ink: #172026;
+      --muted: #4b5862;
+      --line: #c8c4b8;
+      --accent: #0e6b6e;
+      --accent-2: #c85a32;
+      --ok: #1f7a4c;
+      --mono: 'IBM Plex Mono', monospace;
+      --sans: 'Space Grotesk', 'Noto Sans Myanmar', 'Noto Sans Thai', 'Noto Sans Arabic', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(14, 107, 110, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(200, 90, 50, 0.12), transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.7;
+      padding: 16px;
+    }
+    .app { max-width: 1020px; margin: 0 auto; }
+    .top-strip {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      background: var(--ink);
+      color: #f4f2ec;
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .clocks { display: flex; flex-wrap: wrap; gap: 12px; }
+    .clock-pill {
+      display: flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,0.08); padding: 5px 10px; border-radius: 8px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+    .lang-btn {
+      border: 1px solid rgba(255,255,255,0.22); background: transparent;
+      color: #f4f2ec; padding: 6px 10px; border-radius: 7px; font-size: 12px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent-2); border-color: var(--accent-2); color: #fff; font-weight: 600; }
+
+    .grid { display: grid; grid-template-columns: 310px 1fr; gap: 14px; }
+    .card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; padding: 20px; }
+    .sidebar, .stack-col { display: flex; flex-direction: column; gap: 14px; }
+    .badge {
+      display: inline-block; font-family: var(--mono); font-size: 11px;
+      color: var(--accent); background: rgba(14, 107, 110, 0.12);
+      padding: 4px 9px; border-radius: 999px; margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.25; }
+    .role { color: var(--accent-2); font-weight: 600; margin: 0 0 12px; font-size: 14px; }
+    .bio { margin: 0; color: var(--muted); font-size: 14px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .btn {
+      border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink);
+      padding: 9px 13px; border-radius: 10px; font-family: var(--mono); font-size: 12px; cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.warn { border-color: var(--accent-2); color: var(--accent-2); }
+    h2 {
+      margin: 0 0 12px; font-size: 14px; font-family: var(--mono);
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent);
+      border-bottom: 1px dashed var(--line); padding-bottom: 6px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { background: var(--panel); border: 1px solid var(--line); padding: 5px 10px; border-radius: 8px; font-size: 13px; }
+    .item { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+    .item:last-child { margin-bottom: 0; }
+    .item-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 600; }
+    .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    .editor { display: none; margin-top: 14px; background: var(--paper); border: 2px solid var(--accent); border-radius: 16px; padding: 20px; }
+    .editor.open { display: block; }
+    .editor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    input, textarea {
+      width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line);
+      background: #fff; color: var(--ink); font-family: inherit; font-size: 13px;
+    }
+    textarea { min-height: 78px; resize: vertical; }
+    .toast { margin-top: 10px; font-family: var(--mono); font-size: 12px; color: var(--ok); min-height: 18px; }
+
+    .footer {
+      margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      align-items: center; font-family: var(--mono); font-size: 12px; color: var(--muted);
+    }
+    .admin-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+      .top-strip { grid-template-columns: 1fr; }
+      .lang-bar { justify-content: flex-start; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .top-strip, .toolbar, .editor, .footer { display: none !important; }
+      .card { border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-strip">
+      <div class="clocks">
+        <div class="clock-pill"><span class="dot"></span><span id="thClock">TH: --</span></div>
+        <div class="clock-pill"><span class="dot"></span><span id="mmClock">MM: --</span></div>
+      </div>
+      <div class="lang-bar" id="langBar">
+        <button class="lang-btn active" data-lang="my">မြန်မာ</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="th">ไทย</button>
+        <button class="lang-btn" data-lang="ar">العربية</button>
+        <button class="lang-btn" data-lang="ur">اردو</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <aside class="sidebar">
+        <section class="card">
+          <div class="badge" id="statusBadge">LIVE CLOUD CV</div>
+          <h1 id="cvName">Tarbin (TK)</h1>
+          <p class="role" id="cvRole">Device Diagnostics · Automation · Mobile Web</p>
+          <p class="bio" id="cvBio"></p>
+          <div class="toolbar">
+            <button class="btn primary" id="toggleEditBtn" style="display:none;">Edit CV</button>
+            <button class="btn" id="printBtn">Save / Print PDF</button>
+            <button class="btn" id="exportJsonBtn">Export JSON</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 id="lblSkills">Skills & Stack</h2>
+          <div class="chips" id="skillChips"></div>
+        </section>
+
+        <section class="card">
+          <h2 id="lblContact">Contact</h2>
+          <div class="meta" id="contactInfo"></div>
+        </section>
+      </aside>
+
+      <main class="stack-col">
+        <section class="card">
+          <h2 id="lblExp">Experience</h2>
+          <div id="expList"></div>
+        </section>
+        <section class="card">
+          <h2 id="lblProj">Projects & Builds</h2>
+          <div id="projList"></div>
+        </section>
+      </main>
+    </div>
+
+    <section class="editor" id="editorPanel">
+      <h2>Owner CV Editor (Saves to Firebase Firestore)</h2>
+      <div class="editor-grid">
+        <div><label for="inName">Name</label><input id="inName" /></div>
+        <div><label for="inRole">Role / Title</label><input id="inRole" /></div>
+        <div><label for="inContact">Contact</label><input id="inContact" /></div>
+        <div><label for="inSkills">Skills (comma separated)</label><input id="inSkills" /></div>
+      </div>
+      <div style="margin-top:10px;"><label for="inBio">Bio</label><textarea id="inBio"></textarea></div>
+      <div class="editor-grid" style="margin-top:10px;">
+        <div><label for="inExp">Experience (Title | Period | Detail)</label><textarea id="inExp"></textarea></div>
+        <div><label for="inProj">Projects (Name | Stack | Detail)</label><textarea id="inProj"></textarea></div>
+      </div>
+      <div class="toolbar">
+        <button class="btn primary" id="saveCvBtn">Publish / Save Cloud</button>
+        <button class="btn warn" id="resetCvBtn">Reset Default</button>
+      </div>
+      <div class="toast" id="toastMsg"></div>
+    </section>
+
+    <footer class="footer">
+      <span>Developed by Tarbin · Firebase Read-Only Public CV</span>
+      <div class="admin-controls">
+        <span id="authStatus">Guest (Read-only)</span>
+        <button class="btn" id="loginBtn">Owner Login</button>
+        <button class="btn warn" id="logoutBtn" style="display:none;">Logout</button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const ADMIN_EMAIL = "tarbinguru@gmail.com";
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDD14BdEjNSi0tBrrXDqQQ6vQembjfGmxg",
+      authDomain: "studio-2857746758-4c311.firebaseapp.com",
+      projectId: "studio-2857746758-4c311",
+      storageBucket: "studio-2857746758-4c311.firebasestorage.app",
+      messagingSenderId: "341956017780",
+      appId: "1:341956017780:web:fcbc7eac58077a30131b21"
+    };
+
+    const DOC_PATH = ["cv_profiles", "main"];
+
+    const I18N = {
+      my: { skills: "ကျွမ်းကျင်မှုများ", contact: "ဆက်သွယ်ရန်", exp: "လုပ်ငန်းအတွေ့အကြုံ", proj: "ပရောဂျက်များ", edit: "CV ပြင်ရန်", print: "PDF သိမ်း/ပရင့်", export: "JSON ထုတ်ရန်", save: "Cloud မှာ သိမ်းမည်", reset: "မူလအတိုင်းပြန်ထားမည်", th: "ထိုင်း", mm: "မြန်မာ", guest: "ဧည့်သည် (ကြည့်ရန်သာ)", login: "Owner Login", logout: "ထွက်မည်" },
+      en: { skills: "Skills & Stack", contact: "Contact", exp: "Experience", proj: "Projects & Builds", edit: "Edit CV", print: "Save / Print PDF", export: "Export JSON", save: "Publish / Save Cloud", reset: "Reset Default", th: "TH", mm: "MM", guest: "Guest (Read-only)", login: "Owner Login", logout: "Logout" },
+      th: { skills: "ทักษะและเครื่องมือ", contact: "ติดต่อ", exp: "ประสบการณ์", proj: "ผลงานและโปรเจกต์", edit: "แก้ไข CV", print: "บันทึก/พิมพ์ PDF", export: "ส่งออก JSON", save: "บันทึกขึ้น Cloud", reset: "รีเซ็ต", th: "ไทย", mm: "เมียนมา", guest: "ผู้เยี่ยมชม (อ่านอย่างเดียว)", login: "เข้าสู่ระบบ", logout: "ออกจากระบบ" },
+      ar: { skills: "المهارات", contact: "التواصل", exp: "الخبرات", proj: "المشاريع", edit: "تعديل", print: "PDF", export: "JSON", save: "حفظ سحابي", reset: "افتراضي", th: "تايلاند", mm: "ميانمار", guest: "قراءة فقط", login: "دخول", logout: "خروج" },
+      ur: { skills: "مہارتیں", contact: "رابطہ", exp: "تجربہ", proj: "پروجیکٹس", edit: "ترمیم", print: "PDF", export: "JSON", save: "محفوظ کریں", reset: "ری سیٹ", th: "تھائی", mm: "برمی", guest: "صرف پڑھنے کے لیے", login: "لاگ ان", logout: "لاگ آؤٹ" }
+    };
+
+    const DEFAULT_CV = {
+      name: "Tarbin (TK)",
+      role: "Device Diagnostics · Automation · Mobile Web",
+      bio: "Hands-on technical builder creating lightweight web tools, repair workflows, and automated media pipelines.",
+      contact: "tarbinguru@gmail.com · Thailand (UTC+7)",
+      skills: ["HTML/CSS/JS", "Python", "FFmpeg", "Edge-TTS", "GitHub Pages"],
+      exp: [{ title: "Technical & Shift Operations", period: "2026", detail: "Diagnostics, SOP checklists, and daily workflow coordination." }],
+      proj: [{ title: "Multi-Lang Cloud CV", period: "HTML · Firebase", detail: "Read-only public CV with owner-authenticated cloud saving." }]
+    };
+
+    let currentLang = "my";
+    let cvData = structuredClone(DEFAULT_CV);
+    let isOwner = false;
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    const esc = (s = "") => String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+    function updateClocks() {
+      const now = new Date();
+      const t = I18N[currentLang];
+      const opts = { year: "numeric", month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" };
+      document.getElementById("thClock").textContent = `${t.th}: ${new Intl.DateTimeFormat("en-GB", { ...opts, timeZone: "Asia/Bangkok" }).format(now)}`;
+      document.getElementById("mmClock").textContent = `${t.mm}: ${new Intl.DateTimeFormat("en-GB", { ...opts, timeZone: "Asia/Yangon" }).format(now)}`;
+    }
+
+    function render() {
+      const rtl = currentLang === "ar" || currentLang === "ur";
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = rtl ? "rtl" : "ltr";
+      const t = I18N[currentLang];
+
+      document.getElementById("lblSkills").textContent = t.skills;
+      document.getElementById("lblContact").textContent = t.contact;
+      document.getElementById("lblExp").textContent = t.exp;
+      document.getElementById("lblProj").textContent = t.proj;
+      document.getElementById("toggleEditBtn").textContent = t.edit;
+      document.getElementById("printBtn").textContent = t.print;
+      document.getElementById("exportJsonBtn").textContent = t.export;
+      document.getElementById("saveCvBtn").textContent = t.save;
+      document.getElementById("resetCvBtn").textContent = t.reset;
+      document.getElementById("loginBtn").textContent = t.login;
+      document.getElementById("logoutBtn").textContent = t.logout;
+
+      document.getElementById("cvName").textContent = cvData.name;
+      document.getElementById("cvRole").textContent = cvData.role;
+      document.getElementById("cvBio").textContent = cvData.bio;
+      document.getElementById("contactInfo").textContent = cvData.contact;
+
+      document.getElementById("skillChips").innerHTML = (cvData.skills || []).map(s => `<span class="chip">${esc(s)}</span>`).join("");
+      document.getElementById("expList").innerHTML = (cvData.exp || []).map(e => `<div class="item"><div class="item-top"><span>${esc(e.title)}</span><span class="meta">${esc(e.period)}</span></div><div class="bio">${esc(e.detail)}</div></div>`).join("");
+      document.getElementById("projList").innerHTML = (cvData.proj || []).map(p => `<div class="item"><div class="item-top"><span>${esc(p.title)}</span><span class="meta">${esc(p.period)}</span></div><div class="bio">${esc(p.detail)}</div></div>`).join("");
+
+      document.getElementById("toggleEditBtn").style.display = isOwner ? "" : "none";
+      document.getElementById("logoutBtn").style.display = isOwner ? "" : "none";
+      document.getElementById("loginBtn").style.display = isOwner ? "none" : "";
+      if (!isOwner) document.getElementById("editorPanel").classList.remove("open");
+
+      updateClocks();
+    }
+
+    async function loadCloudCv() {
+      try {
+        const snap = await getDoc(doc(db, ...DOC_PATH));
+        if (snap.exists()) cvData = { ...DEFAULT_CV, ...snap.data() };
+      } catch (e) {
+        console.warn("Load error (using default):", e);
+      }
+      render();
+    }
+
+    function fillEditor() {
+      document.getElementById("inName").value = cvData.name || "";
+      document.getElementById("inRole").value = cvData.role || "";
+      document.getElementById("inContact").value = cvData.contact || "";
+      document.getElementById("inSkills").value = (cvData.skills || []).join(", ");
+      document.getElementById("inBio").value = cvData.bio || "";
+      document.getElementById("inExp").value = (cvData.exp || []).map(e => `${e.title} | ${e.period} | ${e.detail}`).join("\n");
+      document.getElementById("inProj").value = (cvData.proj || []).map(p => `${p.title} | ${p.period} | ${p.detail}`).join("\n");
+    }
+
+    const parseLines = txt => txt.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+      const [title = "", period = "", detail = ""] = line.split("|").map(s => s.trim());
+      return { title, period, detail };
+    });
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentLang = btn.dataset.lang;
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      try { await signInWithPopup(auth, provider); }
+      catch (e) { alert("Login failed: " + e.message); }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, user => {
+      isOwner = Boolean(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+      document.getElementById("authStatus").textContent = user ? `${user.email} (${isOwner ? "Owner" : "No edit rights"})` : I18N[currentLang].guest;
+      render();
+    });
+
+    document.getElementById("toggleEditBtn").addEventListener("click", () => {
+      const panel = document.getElementById("editorPanel");
+      panel.classList.toggle("open");
+      if (panel.classList.contains("open")) fillEditor();
+    });
+
+    document.getElementById("saveCvBtn").addEventListener("click", async () => {
+      if (!isOwner) return alert("Owner only.");
+      const nextData = {
+        name: document.getElementById("inName").value.trim() || DEFAULT_CV.name,
+        role: document.getElementById("inRole").value.trim() || DEFAULT_CV.role,
+        contact: document.getElementById("inContact").value.trim(),
+        skills: document.getElementById("inSkills").value.split(",").map(s => s.trim()).filter(Boolean),
+        bio: document.getElementById("inBio").value.trim(),
+        exp: parseLines(document.getElementById("inExp").value),
+        proj: parseLines(document.getElementById("inProj").value)
+      };
+      try {
+        await setDoc(doc(db, ...DOC_PATH), nextData);
+        cvData = nextData;
+        document.getElementById("toastMsg").textContent = "Published to Firebase Firestore!";
+        render();
+      } catch (e) {
+        alert("Save failed: " + e.message);
+      }
+    });
+
+    document.getElementById("resetCvBtn").addEventListener("click", async () => {
+      if (!isOwner) return;
+      try {
+        await setDoc(doc(db, ...DOC_PATH), DEFAULT_CV);
+        cvData = structuredClone(DEFAULT_CV);
+        fillEditor();
+        render();
+        document.getElementById("toastMsg").textContent = "Reset in Firestore!";
+      } catch (e) {
+        alert("Reset failed: " + e.message);
+      }
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(cvData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "cv-backup.json"; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    loadCloudCv();
+    setInterval(updateClocks, 1000);
+  </script>
+</body>
+</html>
