@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HBI · Tech Profile & CV</title>
+  <title>TK · Tech Profile & CV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -30,43 +30,43 @@
         var(--bg);
       color: var(--ink);
       font-family: var(--sans);
-      line-height: 1.75;
-      padding: 16px;
+      line-height: 1.7;
+      padding: 12px;
     }
     .app { max-width: 1040px; margin: 0 auto; }
 
-    /* Top Bar */
+    /* Compact Top Strip (2 tidy rows on mobile) */
     .top-strip {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 8px;
       background: var(--ink);
       color: #f4f2ec;
-      padding: 11px 14px;
+      padding: 9px 12px;
       border-radius: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11px;
     }
-    .top-left { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-
-    /* Red Star Flag Wave */
-    .star-flag-wrap {
-      display: inline-flex;
+    .top-row-main {
+      display: flex;
       align-items: center;
-      gap: 7px;
-      background: rgba(255,255,255,0.08);
-      padding: 4px 9px;
-      border-radius: 8px;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .top-left-compact {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
     }
     .star-flag {
-      width: 24px;
-      height: 16px;
+      width: 34px;
+      height: 22px;
+      flex-shrink: 0;
       transform-origin: left center;
       animation: flagWave 2.4s ease-in-out infinite;
-      border-radius: 2px;
+      border-radius: 3px;
       box-shadow: 0 1px 4px rgba(0,0,0,0.35);
     }
     @keyframes flagWave {
@@ -75,53 +75,68 @@
       50% { transform: skewY(4deg) scaleX(1.01); }
       75% { transform: skewY(-3deg) scaleX(0.99); }
     }
-
-    .clocks { display: flex; flex-wrap: wrap; gap: 8px; }
-    .clock-pill {
-      display: flex; align-items: center; gap: 6px;
-      background: rgba(255,255,255,0.08); padding: 4px 9px; border-radius: 8px;
+    .mini-clocks {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 10.5px;
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
-    .lang-bar { display: flex; flex-wrap: wrap; gap: 5px; }
+    .mini-clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255,255,255,0.09);
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+
+    .lang-bar {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 1px;
+    }
+    .lang-bar::-webkit-scrollbar { display: none; }
     .lang-btn {
-      border: 1px solid rgba(255,255,255,0.22); background: transparent;
-      color: #f4f2ec; padding: 5px 9px; border-radius: 7px; font-size: 12px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: transparent;
+      color: #f4f2ec;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 1 0 auto;
     }
     .lang-btn.active { background: var(--accent-2); border-color: var(--accent-2); color: #fff; font-weight: 600; }
 
-    /* Account Pill & Menu */
-    .account-box { position: relative; }
+    /* Account Pill (Right corner) */
+    .account-box { position: relative; flex-shrink: 0; }
     .account-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
-      color: #fff; padding: 4px 10px 4px 5px; border-radius: 999px;
-      cursor: pointer; font-family: var(--sans); font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.24);
+      color: #fff; padding: 3px 8px 3px 4px; border-radius: 999px;
+      cursor: pointer; font-family: var(--sans); font-size: 11px; font-weight: 600;
+      max-width: 145px;
     }
+    .pill-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .avatar-sm {
-      width: 26px; height: 26px; border-radius: 50%; object-fit: cover;
-      background: var(--accent); display: grid; place-items: center; color: #fff; font-size: 11px;
-      border: 1.5px solid rgba(255,255,255,0.65);
+      width: 22px; height: 22px; border-radius: 50%; object-fit: cover;
+      background: var(--accent); display: grid; place-items: center; color: #fff; font-size: 10px;
+      flex-shrink: 0;
     }
     .account-menu {
-      display: none;
-      position: absolute;
-      right: 0;
-      top: calc(100% + 8px);
-      width: 245px;
-      background: var(--paper);
-      color: var(--ink);
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
-      padding: 8px;
-      z-index: 2000;
+      display: none; position: absolute; right: 0; top: calc(100% + 7px);
+      width: 245px; background: var(--paper); color: var(--ink);
+      border: 1.5px solid var(--line); border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.25); padding: 8px; z-index: 2000;
     }
     .account-menu.open { display: block; }
-    .menu-head {
-      padding: 8px 10px;
-      border-bottom: 1px dashed var(--line);
-      margin-bottom: 6px;
-    }
+    .menu-head { padding: 8px 10px; border-bottom: 1px dashed var(--line); margin-bottom: 6px; }
     .menu-name { font-weight: 700; font-size: 13px; }
     .menu-sub { font-size: 11px; color: var(--muted); word-break: break-all; }
     .menu-item {
@@ -134,83 +149,83 @@
     .menu-item.danger { color: var(--accent-2); }
 
     /* Layout */
-    .grid { display: grid; grid-template-columns: 320px 1fr; gap: 14px; }
-    .card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; padding: 20px; }
-    .sidebar, .stack-col { display: flex; flex-direction: column; gap: 14px; }
+    .grid { display: grid; grid-template-columns: 320px 1fr; gap: 12px; }
+    .card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; padding: 18px; }
+    .sidebar, .stack-col { display: flex; flex-direction: column; gap: 12px; }
     .profile-head { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
     .profile-photo {
       width: 68px; height: 68px; border-radius: 16px; object-fit: cover;
       border: 2px solid var(--accent); background: var(--panel); flex-shrink: 0;
     }
     .badge {
-      display: inline-block; font-family: var(--mono); font-size: 11px;
+      display: inline-block; font-family: var(--mono); font-size: 10.5px;
       color: var(--accent); background: rgba(14, 107, 110, 0.12);
       padding: 3px 9px; border-radius: 999px; margin-bottom: 6px;
     }
-    h1 { margin: 0 0 4px; font-size: 24px; line-height: 1.25; }
-    .role { color: var(--accent-2); font-weight: 600; margin: 0 0 10px; font-size: 13px; }
-    .bio { margin: 0; color: var(--muted); font-size: 14px; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    h1 { margin: 0 0 4px; font-size: 23px; line-height: 1.25; }
+    .role { color: var(--accent-2); font-weight: 600; margin: 0 0 8px; font-size: 13px; }
+    .bio { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
     .btn {
       border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink);
-      padding: 9px 13px; border-radius: 10px; font-family: var(--sans); font-size: 12px; font-weight: 600; cursor: pointer;
+      padding: 8px 11px; border-radius: 10px; font-family: var(--sans); font-size: 12px; font-weight: 600; cursor: pointer;
     }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn.warn { border-color: var(--accent-2); color: var(--accent-2); }
     .btn.ghost { border-color: var(--line); color: var(--muted); }
     h2 {
-      margin: 0 0 12px; font-size: 14px; color: var(--accent);
+      margin: 0 0 10px; font-size: 13.5px; color: var(--accent);
       border-bottom: 1px dashed var(--line); padding-bottom: 6px;
     }
-    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
-    .chip { background: var(--panel); border: 1px solid var(--line); padding: 5px 10px; border-radius: 8px; font-size: 13px; }
-    .item { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { background: var(--panel); border: 1px solid var(--line); padding: 4px 9px; border-radius: 8px; font-size: 12.5px; }
+    .item { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 9px; }
     .item:last-child { margin-bottom: 0; }
-    .item-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 600; }
-    .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: pre-line; }
-    .links-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .item-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 600; font-size: 14px; }
+    .meta { font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: pre-line; }
+    .links-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
     .link-chip {
-      text-decoration: none; font-size: 12px; font-weight: 600;
+      text-decoration: none; font-size: 11.5px; font-weight: 600;
       color: var(--accent); background: rgba(14,107,110,0.09);
-      border: 1px solid rgba(14,107,110,0.25); padding: 5px 10px; border-radius: 8px;
+      border: 1px solid rgba(14,107,110,0.25); padding: 4px 9px; border-radius: 8px;
     }
 
     /* Popup Modal */
     .modal-backdrop {
       display: none; position: fixed; inset: 0;
       background: rgba(23, 32, 38, 0.65); backdrop-filter: blur(3px);
-      z-index: 9999; padding: 16px; overflow-y: auto;
+      z-index: 9999; padding: 12px; overflow-y: auto;
       align-items: center; justify-content: center;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 760px; max-height: 92vh; overflow-y: auto;
+      width: 100%; max-width: 780px; max-height: 92vh; overflow-y: auto;
       background: var(--paper); border: 2px solid var(--accent); border-radius: 18px;
-      padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+      padding: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.3);
     }
     .modal-head {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      border-bottom: 1px dashed var(--line); padding-bottom: 10px; margin-bottom: 14px;
+      border-bottom: 1px dashed var(--line); padding-bottom: 10px; margin-bottom: 12px;
     }
-    .modal-head h2 { margin: 0; border: 0; padding: 0; font-size: 16px; }
+    .modal-head h2 { margin: 0; border: 0; padding: 0; font-size: 15px; }
     .photo-picker {
-      display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
-      background: var(--panel); border: 1px solid var(--line); padding: 12px;
-      border-radius: 12px; margin-bottom: 12px;
+      display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+      background: var(--panel); border: 1px solid var(--line); padding: 10px;
+      border-radius: 12px; margin-bottom: 10px;
     }
-    .photo-picker img { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; border: 1.5px solid var(--line); }
-    .editor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .photo-picker img { width: 60px; height: 60px; border-radius: 12px; object-fit: cover; border: 1.5px solid var(--line); }
+    .editor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
     input, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line);
+      width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line);
       background: #fff; color: var(--ink); font-family: inherit; font-size: 13px;
     }
-    textarea { min-height: 82px; resize: vertical; }
-    .toast { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--ok); min-height: 20px; }
+    textarea { min-height: 70px; resize: vertical; }
+    .toast { margin-top: 8px; font-size: 12.5px; font-weight: 600; color: var(--ok); min-height: 18px; }
 
     .footer {
-      margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between;
-      gap: 10px; align-items: center; font-size: 12px; color: var(--muted);
+      margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between;
+      gap: 8px; align-items: center; font-size: 11.5px; color: var(--muted);
     }
 
     @media (max-width: 820px) {
@@ -227,33 +242,22 @@
 <body>
   <div class="app">
     <div class="top-strip">
-      <div class="top-left">
-        <div class="star-flag-wrap" title="TK Star Flag">
+      <div class="top-row-main">
+        <div class="top-left-compact">
           <svg class="star-flag" viewBox="0 0 60 40" aria-label="Red star flag">
             <rect width="60" height="40" fill="#c81e2b" />
             <polygon points="30,7 34.4,16.2 44.5,17.5 37.1,24.6 39,34.6 30,29.7 21,34.6 22.9,24.6 15.5,17.5 25.6,16.2" fill="#ffffff" />
           </svg>
-          <span>TK</span>
-        </div>
-        <div class="clocks">
-          <div class="clock-pill"><span class="dot"></span><span id="thClock">TH: --</span></div>
-          <div class="clock-pill"><span class="dot"></span><span id="mmClock">MM: --</span></div>
-        </div>
-      </div>
-
-      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-        <div class="lang-bar" id="langBar">
-          <button class="lang-btn active" data-lang="my">မြန်မာ</button>
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="th">ไทย</button>
-          <button class="lang-btn" data-lang="ar">العربية</button>
-          <button class="lang-btn" data-lang="ur">اردو</button>
+          <div class="mini-clocks">
+            <span class="mini-clock"><span class="dot"></span><span id="thClock">TH --:--</span></span>
+            <span class="mini-clock"><span class="dot"></span><span id="mmClock">MM --:--</span></span>
+          </div>
         </div>
 
         <div class="account-box">
           <button class="account-pill" id="accountPillBtn" type="button">
             <span class="avatar-sm" id="pillAvatar">TK</span>
-            <span id="pillLabel"></span>
+            <span class="pill-text" id="pillLabel"></span>
             <span>▾</span>
           </button>
           <div class="account-menu" id="accountMenu">
@@ -266,6 +270,14 @@
             <button class="menu-item danger" id="menuLogoutBtn" type="button" style="display:none;"><span id="lblMenuLogout"></span><span>⎋</span></button>
           </div>
         </div>
+      </div>
+
+      <div class="lang-bar" id="langBar">
+        <button class="lang-btn active" data-lang="my">မြန်မာ</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="th">ไทย</button>
+        <button class="lang-btn" data-lang="ar">العربية</button>
+        <button class="lang-btn" data-lang="ur">اردو</button>
       </div>
     </div>
 
@@ -286,12 +298,19 @@
             <button class="btn primary" id="toggleEditBtn" style="display:none;"></button>
             <button class="btn" id="printBtn"></button>
             <button class="btn" id="exportJsonBtn"></button>
+            <button class="btn ghost" id="importJsonBtn" style="display:none;"></button>
+            <input id="importJsonFile" type="file" accept="application/json" style="display:none;" />
           </div>
         </section>
 
         <section class="card">
           <h2 id="lblSkills"></h2>
           <div class="chips" id="skillChips"></div>
+        </section>
+
+        <section class="card">
+          <h2 id="lblLangs"></h2>
+          <div class="chips" id="langChips"></div>
         </section>
 
         <section class="card">
@@ -306,8 +325,16 @@
           <div id="expList"></div>
         </section>
         <section class="card">
+          <h2 id="lblEdu"></h2>
+          <div id="eduList"></div>
+        </section>
+        <section class="card">
           <h2 id="lblProj"></h2>
           <div id="projList"></div>
+        </section>
+        <section class="card">
+          <h2 id="lblCerts"></h2>
+          <div class="chips" id="certChips"></div>
         </section>
       </main>
     </div>
@@ -328,7 +355,7 @@
 
       <div class="photo-picker">
         <img id="previewPhoto" alt="Preview" />
-        <div style="flex:1; min-width:210px;">
+        <div style="flex:1; min-width:200px;">
           <label for="inPhotoFile" id="lblPhotoUpload"></label>
           <input id="inPhotoFile" type="file" accept="image/*" />
           <div style="margin-top:6px;">
@@ -343,11 +370,14 @@
         <div><label for="inRole" id="lblInRole"></label><input id="inRole" /></div>
         <div><label for="inContact" id="lblInContact"></label><input id="inContact" /></div>
         <div><label for="inSkills" id="lblInSkills"></label><input id="inSkills" /></div>
+        <div><label for="inLangs" id="lblInLangs"></label><input id="inLangs" /></div>
+        <div><label for="inCerts" id="lblInCerts"></label><input id="inCerts" /></div>
         <div><label for="inLinks" id="lblInLinks"></label><input id="inLinks" placeholder="GitHub | https://..., FB | https://..." /></div>
       </div>
       <div style="margin-top:10px;"><label for="inBio" id="lblInBio"></label><textarea id="inBio"></textarea></div>
       <div class="editor-grid" style="margin-top:10px;">
         <div><label for="inExp" id="lblInExp"></label><textarea id="inExp"></textarea></div>
+        <div><label for="inEdu" id="lblInEdu"></label><textarea id="inEdu"></textarea></div>
         <div><label for="inProj" id="lblInProj"></label><textarea id="inProj"></textarea></div>
       </div>
       <div class="toolbar">
@@ -364,7 +394,7 @@
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const ADMIN_EMAIL = "tarbinguru@gmail.com";
+    const ADMIN_EMAILS = ["tarbinguru@gmail.com"];
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyDD14BdEjNSi0tBrrXDqQQ6vQembjfGmxg",
       authDomain: "studio-2857746758-4c311.firebaseapp.com",
@@ -390,26 +420,28 @@
         bioDefault: "ပေါ့ပါးတဲ့ Web Tool များ၊ ပြုပြင်ရေးလုပ်ငန်းစဉ်များနှင့် အလိုအလျောက် ဗီဒီယိုစနစ်များကို လက်တွေ့တည်ဆောက်နေသူ။",
         contactDefault: "tarbinguru@gmail.com · ထိုင်းနိုင်ငံ (UTC+7)",
         expDefault: [{ title: "နည်းပညာနှင့် အလှည့်ကျလုပ်ငန်းစဉ်", period: "၂၀၂၆", detail: "စစ်ဆေးမှုများ၊ စစ်ဆေးစာရင်းများနှင့် နေ့စဉ်လုပ်ငန်းညှိနှိုင်းခြင်း။" }],
+        eduDefault: [{ title: "ကိုယ်ပိုင်လေ့လာမှု / နည်းပညာလက်တွေ့", period: "၂၀၂၅ - ၂၀၂၆", detail: "Mobile Web, AI Workflows နှင့် Device Diagnostics" }],
         projDefault: [{ title: "ဘာသာစုံ Cloud CV", period: "HTML · Firebase", detail: "အများပြည်သူ ကြည့်ရန်သာရပြီး ပိုင်ရှင်သာ Cloud တွင် ပြင်ဆင်သိမ်းဆည်းနိုင်သော CV။" }],
-        skills: "ကျွမ်းကျင်မှုများ", contact: "ဆက်သွယ်ရန်", exp: "လုပ်ငန်းအတွေ့အကြုံ", proj: "ပရောဂျက်များ",
-        edit: "CV ပြင်ရန်", print: "PDF သိမ်း / ပရင့်", export: "JSON ထုတ်ရန်",
+        skills: "ကျွမ်းကျင်မှုများ", langs: "ဘာသာစကားများ", contact: "ဆက်သွယ်ရန်",
+        exp: "လုပ်ငန်းအတွေ့အကြုံ", edu: "ပညာရေး", proj: "ပရောဂျက်များ", certs: "လက်မှတ်များ / အောင်မြင်မှုများ",
+        edit: "CV ပြင်ရန်", print: "PDF သိမ်း / ပရင့်", export: "JSON ထုတ်ရန်", importJson: "JSON တင်ရန်",
         save: "Cloud မှာ သိမ်းမည်", reset: "မူလအတိုင်းပြန်ထားမည်", close: "ပိတ်မည်", cancel: "မလုပ်တော့ပါ",
-        editorTitle: "ပိုင်ရှင် CV တည်းဖြတ်ရန် (Firestore တွင် သိမ်းမည်)",
-        photoUpload: "ဖုန်းထဲက ဓာတ်ပုံရွေးရန် (အလိုအလျောက် ချုံ့ပေးမည်)",
-        photoUrl: "သို့မဟုတ် ပုံ Link (URL)",
+        editorTitle: "ပိုင်ရှင် CV တည်းဖြတ်ရန်",
+        photoUpload: "ဖုန်းထဲက ပုံရွေးရန် (ချုံ့ပေးမည်)", photoUrl: "သို့မဟုတ် ပုံ Link (URL)",
         inName: "အမည်", inRole: "ရာထူး / ခေါင်းစဉ်", inContact: "ဆက်သွယ်ရန်",
-        inSkills: "ကျွမ်းကျင်မှုများ (ကော်မာဖြင့် ခြားပါ)",
-        inLinks: "လင့်ခ်များ (အမည် | URL, ကော်မာဖြင့် ခြားပါ)",
+        inSkills: "ကျွမ်းကျင်မှု (ကော်မာခြား)", inLangs: "ဘာသာစကား (ကော်မာခြား)", inCerts: "လက်မှတ်များ (ကော်မာခြား)",
+        inLinks: "လင့်ခ်များ (အမည် | URL, ကော်မာခြား)",
         inBio: "ကိုယ်ရေးအကျဉ်း",
         inExp: "အတွေ့အကြုံ (ခေါင်းစဉ် | ကာလ | အသေးစိတ်)",
+        inEdu: "ပညာရေး (ကျောင်း/ဘွဲ့ | ကာလ | အသေးစိတ်)",
         inProj: "ပရောဂျက်များ (အမည် | နည်းပညာ | အသေးစိတ်)",
-        th: "ထိုင်းစံတော်ချိန်", mm: "မြန်မာစံတော်ချိန်",
-        guestPill: "အကောင့်ဝင်ရန်", guestMenu: "ဧည့်သည် (ကြည့်ရန်သာ)",
+        th: "TH", mm: "MM",
+        guestPill: "ဝင်ရန်", guestMenu: "ဧည့်သည် (ကြည့်ရန်သာ)",
         ownerTag: "ပိုင်ရှင်", noRights: "ပြင်ခွင့်မရှိပါ",
-        menuEdit: "CV ပြင်ရန်", menuSwitch: "အကောင့်ပြောင်းရန်", menuLogout: "အကောင့်ထွက်ရန်",
-        footer: "Developed by Tarbin · Firebase မှတစ်ဆင့် ကြည့်ရန်သာရသော CV",
-        savedMsg: "Firebase Firestore ထဲ သိမ်းပြီးပါပြီ။",
-        resetMsg: "မူလအချက်အလက်သို့ ပြန်ထားပြီးပါပြီ။",
+        menuEdit: "CV ပြင်ရန်", menuSwitch: "အကောင့်ပြောင်းရန်", menuLogout: "ထွက်ရန်",
+        footer: "Developed by Tarbin · Firebase Read-Only CV",
+        savedMsg: "Firestore ထဲ သိမ်းပြီးပါပြီ။", resetMsg: "မူလအတိုင်း ပြန်ထားပြီးပါပြီ။",
+        importedMsg: "JSON ထည့်ပြီးပါပြီ (Save နှိပ်မှ Cloud မှာ သိမ်းမည်)။",
         ownerOnly: "ပိုင်ရှင်သာ ပြင်ဆင်ခွင့်ရှိပါသည်။",
         loginFail: "ဝင်ရောက်မှု မအောင်မြင်ပါ: ", saveFail: "သိမ်းဆည်းမှု မအောင်မြင်ပါ: "
       },
@@ -418,96 +450,87 @@
         bioDefault: "Hands-on technical builder creating lightweight web tools and automated pipelines.",
         contactDefault: "tarbinguru@gmail.com · Thailand (UTC+7)",
         expDefault: [{ title: "Technical & Shift Operations", period: "2026", detail: "Diagnostics, SOP checklists, and workflow coordination." }],
+        eduDefault: [{ title: "Self-Taught Applied Tech", period: "2025 - 2026", detail: "Mobile Web, AI Workflows, and Diagnostics" }],
         projDefault: [{ title: "Multi-Lang Cloud CV", period: "HTML · Firebase", detail: "Read-only public CV with owner-authenticated cloud saving." }],
-        skills: "Skills & Stack", contact: "Contact", exp: "Experience", proj: "Projects & Builds",
-        edit: "Edit CV", print: "Save / Print PDF", export: "Export JSON",
-        save: "Publish / Save Cloud", reset: "Reset Default", close: "Close", cancel: "Cancel",
-        editorTitle: "Owner CV Editor (Firestore)",
-        photoUpload: "Upload Photo (Auto-compressed)", photoUrl: "Or Photo URL",
-        inName: "Name", inRole: "Role / Title", inContact: "Contact",
-        inSkills: "Skills (comma separated)", inLinks: "Links (Label | URL, comma separated)",
-        inBio: "Bio", inExp: "Experience (Title | Period | Detail)", inProj: "Projects (Name | Stack | Detail)",
+        skills: "Skills", langs: "Languages", contact: "Contact",
+        exp: "Experience", edu: "Education", proj: "Projects", certs: "Certifications",
+        edit: "Edit CV", print: "PDF", export: "Export JSON", importJson: "Import JSON",
+        save: "Save Cloud", reset: "Reset", close: "Close", cancel: "Cancel",
+        editorTitle: "Owner CV Editor",
+        photoUpload: "Upload Photo", photoUrl: "Or Photo URL",
+        inName: "Name", inRole: "Role", inContact: "Contact",
+        inSkills: "Skills (comma)", inLangs: "Languages (comma)", inCerts: "Certifications (comma)",
+        inLinks: "Links (Label | URL, comma)", inBio: "Bio",
+        inExp: "Experience (Title | Period | Detail)", inEdu: "Education (School | Period | Detail)", inProj: "Projects (Name | Stack | Detail)",
         th: "TH", mm: "MM", guestPill: "Sign In", guestMenu: "Guest (Read-only)",
-        ownerTag: "Owner", noRights: "No edit rights",
-        menuEdit: "Edit CV", menuSwitch: "Switch Account", menuLogout: "Logout",
-        footer: "Developed by Tarbin · Firebase Read-Only Public CV",
-        savedMsg: "Published to Firebase Firestore!", resetMsg: "Reset in Firestore!",
+        ownerTag: "Owner", noRights: "No rights", menuEdit: "Edit CV", menuSwitch: "Switch", menuLogout: "Logout",
+        footer: "Developed by Tarbin · Firebase Read-Only CV",
+        savedMsg: "Saved to Firestore!", resetMsg: "Reset complete!", importedMsg: "JSON loaded (Save to publish).",
         ownerOnly: "Owner only.", loginFail: "Login failed: ", saveFail: "Save failed: "
       },
       th: {
-        badge: "เรซูเม่คลาวด์สด", roleDefault: "ตรวจสอบอุปกรณ์ · ระบบอัตโนมัติ · เว็บมือถือ",
-        bioDefault: "ผู้สร้างเครื่องมือเว็บขนาดกะทัดรัดและระบบสื่ออัตโนมัติ",
-        contactDefault: "tarbinguru@gmail.com · ประเทศไทย (UTC+7)",
-        expDefault: [{ title: "งานเทคนิคและการประสานงานกะ", period: "2026", detail: "ตรวจสอบอุปกรณ์และจัดลำดับงานประจำวัน" }],
-        projDefault: [{ title: "CV คลาวด์หลายภาษา", period: "HTML · Firebase", detail: "เปิดดูได้อย่างเดียวสำหรับบุคคลทั่วไป" }],
-        skills: "ทักษะและเครื่องมือ", contact: "ติดต่อ", exp: "ประสบการณ์", proj: "ผลงานและโปรเจกต์",
-        edit: "แก้ไข CV", print: "บันทึก / พิมพ์ PDF", export: "ส่งออก JSON",
-        save: "บันทึกขึ้น Cloud", reset: "รีเซ็ตค่าเริ่มต้น", close: "ปิด", cancel: "ยกเลิก",
-        editorTitle: "แก้ไข CV สำหรับเจ้าของ (Firestore)",
-        photoUpload: "อัปโหลดรูปภาพ (ย่อขนาดอัตโนมัติ)", photoUrl: "หรือลิงก์รูปภาพ (URL)",
+        badge: "เรซูเม่คลาวด์", roleDefault: "ตรวจสอบอุปกรณ์ · ระบบอัตโนมัติ · เว็บมือถือ",
+        bioDefault: "ผู้สร้างเครื่องมือเว็บและระบบสื่ออัตโนมัติ", contactDefault: "tarbinguru@gmail.com · ไทย (UTC+7)",
+        expDefault: [{ title: "งานเทคนิคและกะ", period: "2026", detail: "ตรวจสอบอุปกรณ์และประสานงาน" }],
+        eduDefault: [{ title: "เรียนรู้ด้วยตนเองด้านเทคนิค", period: "2025 - 2026", detail: "Mobile Web และ AI Workflows" }],
+        projDefault: [{ title: "CV คลาวด์หลายภาษา", period: "HTML · Firebase", detail: "อ่านอย่างเดียวสำหรับบุคคลทั่วไป" }],
+        skills: "ทักษะ", langs: "ภาษา", contact: "ติดต่อ",
+        exp: "ประสบการณ์", edu: "การศึกษา", proj: "โปรเจกต์", certs: "ใบรับรอง",
+        edit: "แก้ไข CV", print: "PDF", export: "JSON", importJson: "นำเข้า JSON",
+        save: "บันทึก Cloud", reset: "รีเซ็ต", close: "ปิด", cancel: "ยกเลิก",
+        editorTitle: "แก้ไข CV",
+        photoUpload: "อัปโหลดรูป", photoUrl: "หรือลิงก์รูป",
         inName: "ชื่อ", inRole: "ตำแหน่ง", inContact: "ติดต่อ",
-        inSkills: "ทักษะ (คั่นด้วยจุลภาค)", inLinks: "ลิงก์ (ชื่อ | URL คั่นด้วยจุลภาค)",
-        inBio: "ประวัติย่อ", inExp: "ประสบการณ์ (หัวข้อ | ช่วงเวลา | รายละเอียด)", inProj: "โปรเจกต์ (ชื่อ | เทคโนโลยี | รายละเอียด)",
-        th: "เวลาไทย", mm: "เวลาเมียนมา", guestPill: "เข้าสู่ระบบ", guestMenu: "ผู้เยี่ยมชม (อ่านอย่างเดียว)",
-        ownerTag: "เจ้าของ", noRights: "ไม่มีสิทธิ์แก้ไข",
-        menuEdit: "แก้ไข CV", menuSwitch: "สลับบัญชี", menuLogout: "ออกจากระบบ",
-        footer: "Developed by Tarbin · CV สาธารณะแบบอ่านอย่างเดียว",
-        savedMsg: "บันทึกขึ้น Firestore แล้ว!", resetMsg: "รีเซ็ตแล้ว!",
-        ownerOnly: "สำหรับเจ้าของเท่านั้น", loginFail: "เข้าสู่ระบบไม่สำเร็จ: ", saveFail: "บันทึกไม่สำเร็จ: "
+        inSkills: "ทักษะ", inLangs: "ภาษา", inCerts: "ใบรับรอง", inLinks: "ลิงก์", inBio: "ประวัติ",
+        inExp: "ประสบการณ์", inEdu: "การศึกษา", inProj: "โปรเจกต์",
+        th: "TH", mm: "MM", guestPill: "เข้าสู่ระบบ", guestMenu: "ผู้เยี่ยมชม",
+        ownerTag: "เจ้าของ", noRights: "ไม่มีสิทธิ์", menuEdit: "แก้ไข", menuSwitch: "สลับบัญชี", menuLogout: "ออก",
+        footer: "Developed by Tarbin · Firebase CV",
+        savedMsg: "บันทึกแล้ว!", resetMsg: "รีเซ็ตแล้ว!", importedMsg: "โหลด JSON แล้ว",
+        ownerOnly: "เจ้าของเท่านั้น", loginFail: "ผิดพลาด: ", saveFail: "ผิดพลาด: "
       },
       ar: {
-        badge: "سيرة ذاتية سحابية", roleDefault: "تشخيص الأجهزة · أتمتة · ويب",
-        bioDefault: "بناء أدوات ويب خفيفة وسير عمل تقني.", contactDefault: "tarbinguru@gmail.com · تايلاند (UTC+7)",
-        expDefault: [{ title: "العمليات التقنية", period: "2026", detail: "فحوصات وتنسيق العمل." }],
-        projDefault: [{ title: "سيرة ذاتية متعددة اللغات", period: "HTML · Firebase", detail: "قراءة فقط للعامة." }],
-        skills: "المهارات", contact: "التواصل", exp: "الخبرات", proj: "المشاريع",
-        edit: "تعديل السيرة", print: "PDF", export: "JSON",
-        save: "حفظ سحابي", reset: "افتراضي", close: "إغلاق", cancel: "إلغاء",
-        editorTitle: "محرر المالك (Firestore)",
-        photoUpload: "رفع صورة", photoUrl: "أو رابط الصورة",
-        inName: "الاسم", inRole: "المسمى", inContact: "التواصل",
-        inSkills: "المهارات", inLinks: "الروابط", inBio: "نبذة", inExp: "الخبرات", inProj: "المشاريع",
-        th: "تايلاند", mm: "ميانمار", guestPill: "دخول", guestMenu: "زائر",
-        ownerTag: "المالك", noRights: "بدون صلاحية",
-        menuEdit: "تعديل", menuSwitch: "تبديل الحساب", menuLogout: "خروج",
-        footer: "Developed by Tarbin · Firebase CV",
-        savedMsg: "تم الحفظ!", resetMsg: "تمت الاستعادة!",
-        ownerOnly: "للمالك فقط.", loginFail: "فشل الدخول: ", saveFail: "فشل الحفظ: "
+        badge: "سيرة سحابية", roleDefault: "تشخيص الأجهزة · أتمتة", bioDefault: "بناء أدوات ويب.", contactDefault: "tarbinguru@gmail.com",
+        expDefault: [{ title: "العمليات التقنية", period: "2026", detail: "فحوصات وتنسيق." }],
+        eduDefault: [{ title: "تعلم ذاتي", period: "2025 - 2026", detail: "ويب وأتمتة" }],
+        projDefault: [{ title: "سيرة متعددة اللغات", period: "HTML · Firebase", detail: "قراءة فقط." }],
+        skills: "المهارات", langs: "اللغات", contact: "التواصل", exp: "الخبرات", edu: "التعليم", proj: "المشاريع", certs: "الشهادات",
+        edit: "تعديل", print: "PDF", export: "JSON", importJson: "استيراد", save: "حفظ", reset: "افتراضي", close: "إغلاق", cancel: "إلغاء",
+        editorTitle: "محرر المالك", photoUpload: "رفع صورة", photoUrl: "رابط الصورة",
+        inName: "الاسم", inRole: "المسمى", inContact: "التواصل", inSkills: "المهارات", inLangs: "اللغات", inCerts: "الشهادات", inLinks: "الروابط", inBio: "نبذة",
+        inExp: "الخبرات", inEdu: "التعليم", inProj: "المشاريع",
+        th: "TH", mm: "MM", guestPill: "دخول", guestMenu: "زائر", ownerTag: "المالك", noRights: "بدون صلاحية",
+        menuEdit: "تعديل", menuSwitch: "تبديل", menuLogout: "خروج", footer: "Developed by Tarbin",
+        savedMsg: "تم الحفظ!", resetMsg: "تمت الاستعادة!", importedMsg: "تم التحميل.",
+        ownerOnly: "للمالك فقط.", loginFail: "فشل: ", saveFail: "فشل: "
       },
       ur: {
-        badge: "لائیو کلاؤڈ CV", roleDefault: "ڈیوائس ڈائیگنوسٹکس · آٹومیشن",
-        bioDefault: "ہلکے ویب ٹولز بنانے والا۔", contactDefault: "tarbinguru@gmail.com · تھائی لینڈ",
-        expDefault: [{ title: "تکنیکی آپریشنز", period: "2026", detail: "تشخیص اور کوآرڈینیشن۔" }],
+        badge: "لائیو CV", roleDefault: "ڈائیگنوسٹکس · آٹومیشن", bioDefault: "ویب ٹولز۔", contactDefault: "tarbinguru@gmail.com",
+        expDefault: [{ title: "تکنیکی کام", period: "2026", detail: "تشخیص۔" }],
+        eduDefault: [{ title: "سیلف لرننگ", period: "2025 - 2026", detail: "ویب اور آٹومیشن" }],
         projDefault: [{ title: "کثیر لسانی CV", period: "HTML · Firebase", detail: "صرف پڑھنے کے لیے۔" }],
-        skills: "مہارتیں", contact: "رابطہ", exp: "تجربہ", proj: "پروجیکٹس",
-        edit: "ترمیم", print: "PDF", export: "JSON",
-        save: "محفوظ کریں", reset: "ری سیٹ", close: "بند کریں", cancel: "منسوخ",
-        editorTitle: "مالک ایڈیٹر",
-        photoUpload: "تصویر اپلوڈ", photoUrl: "یا تصویر کا لنک",
-        inName: "نام", inRole: "عہدہ", inContact: "رابطہ",
-        inSkills: "مہارتیں", inLinks: "لنکس", inBio: "تعارف", inExp: "تجربہ", inProj: "پروجیکٹس",
-        th: "تھائی", mm: "برمی", guestPill: "لاگ ان", guestMenu: "مہمان",
-        ownerTag: "مالک", noRights: "اجازت نہیں",
-        menuEdit: "ترمیم", menuSwitch: "اکاؤنٹ تبدیل", menuLogout: "لاگ آؤٹ",
-        footer: "Developed by Tarbin · Firebase CV",
-        savedMsg: "محفوظ ہو گیا!", resetMsg: "ری سیٹ ہو گیا!",
-        ownerOnly: "صرف مالک کے لیے۔", loginFail: "لاگ ان ناکام: ", saveFail: "محفوظ نہیں ہو سکا: "
+        skills: "مہارتیں", langs: "زبانیں", contact: "رابطہ", exp: "تجربہ", edu: "تعلیم", proj: "پروجیکٹس", certs: "سرٹیفکیٹس",
+        edit: "ترمیم", print: "PDF", export: "JSON", importJson: "امپورٹ", save: "محفوظ", reset: "ری سیٹ", close: "بند", cancel: "منسوخ",
+        editorTitle: "مالک ایڈیٹر", photoUpload: "تصویر", photoUrl: "لنک",
+        inName: "نام", inRole: "عہدہ", inContact: "رابطہ", inSkills: "مہارتیں", inLangs: "زبانیں", inCerts: "سرٹیفکیٹس", inLinks: "لنکس", inBio: "تعارف",
+        inExp: "تجربہ", inEdu: "تعلیم", inProj: "پروجیکٹس",
+        th: "TH", mm: "MM", guestPill: "لاگ ان", guestMenu: "مہمان", ownerTag: "مالک", noRights: "اجازت نہیں",
+        menuEdit: "ترمیم", menuSwitch: "تبدیل", menuLogout: "لاگ آؤٹ", footer: "Developed by Tarbin",
+        savedMsg: "محفوظ!", resetMsg: "ری سیٹ!", importedMsg: "لوڈ ہو گیا۔",
+        ownerOnly: "صرف مالک۔", loginFail: "ناکامی: ", saveFail: "ناکامی: "
       }
     };
 
     const DEFAULT_CV = {
-      name: "Tarbin (TK)",
-      photo: FALLBACK_AVATAR,
-      role: "", bio: "", contact: "",
+      name: "Tarbin (TK)", photo: FALLBACK_AVATAR, role: "", bio: "", contact: "",
       skills: ["HTML/CSS/JS", "Python", "FFmpeg", "Edge-TTS", "GitHub Pages"],
+      langs: ["Myanmar", "English", "Thai"],
+      certs: ["Firebase Auth & Firestore Setup"],
       links: [{ label: "GitHub", url: "https://github.com/tarbinguru" }],
-      exp: [], proj: []
+      exp: [], edu: [], proj: []
     };
 
-    let currentLang = "my";
-    let cloudCv = null;
-    let isOwner = false;
-    let draftPhoto = FALLBACK_AVATAR;
+    let currentLang = "my", cloudCv = null, isOwner = false, draftPhoto = FALLBACK_AVATAR;
 
     const app = initializeApp(FIREBASE_CONFIG);
     const auth = getAuth(app);
@@ -519,51 +542,46 @@
     const safeUrl = (u = "") => /^https?:\/\//i.test(u.trim()) ? u.trim() : "#";
 
     function getActiveCv() {
-      const t = I18N[currentLang];
-      const base = cloudCv || DEFAULT_CV;
+      const t = I18N[currentLang], b = cloudCv || DEFAULT_CV;
       return {
-        name: base.name || DEFAULT_CV.name,
-        photo: base.photo || FALLBACK_AVATAR,
-        role: base.role || t.roleDefault,
-        bio: base.bio || t.bioDefault,
-        contact: base.contact || t.contactDefault,
-        skills: (base.skills && base.skills.length) ? base.skills : DEFAULT_CV.skills,
-        links: (base.links && base.links.length) ? base.links : DEFAULT_CV.links,
-        exp: (base.exp && base.exp.length) ? base.exp : t.expDefault,
-        proj: (base.proj && base.proj.length) ? base.proj : t.projDefault
+        name: b.name || DEFAULT_CV.name,
+        photo: b.photo || FALLBACK_AVATAR,
+        role: b.role || t.roleDefault,
+        bio: b.bio || t.bioDefault,
+        contact: b.contact || t.contactDefault,
+        skills: (b.skills && b.skills.length) ? b.skills : DEFAULT_CV.skills,
+        langs: (b.langs && b.langs.length) ? b.langs : DEFAULT_CV.langs,
+        certs: (b.certs && b.certs.length) ? b.certs : DEFAULT_CV.certs,
+        links: (b.links && b.links.length) ? b.links : DEFAULT_CV.links,
+        exp: (b.exp && b.exp.length) ? b.exp : t.expDefault,
+        edu: (b.edu && b.edu.length) ? b.edu : t.eduDefault,
+        proj: (b.proj && b.proj.length) ? b.proj : t.projDefault
       };
     }
 
     function updateClocks() {
-      const now = new Date();
-      const t = I18N[currentLang];
-      const opts = { year: "numeric", month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" };
-      document.getElementById("thClock").textContent = `${t.th}: ${new Intl.DateTimeFormat("en-GB", { ...opts, timeZone: "Asia/Bangkok" }).format(now)}`;
-      document.getElementById("mmClock").textContent = `${t.mm}: ${new Intl.DateTimeFormat("en-GB", { ...opts, timeZone: "Asia/Yangon" }).format(now)}`;
+      const now = new Date(), t = I18N[currentLang];
+      const opts = { hour: "2-digit", minute: "2-digit", hour12: false };
+      document.getElementById("thClock").textContent = `${t.th} ${new Intl.DateTimeFormat("en-GB", { ...opts, timeZone: "Asia/Bangkok" }).format(now)}`;
+      document.getElementById("mmClock").textContent = `${t.mm} ${new Intl.DateTimeFormat("en-GB", { ...opts, timeZone: "Asia/Yangon" }).format(now)}`;
     }
 
     function renderAccountPill() {
-      const t = I18N[currentLang];
-      const user = auth.currentUser;
-      const avatarEl = document.getElementById("pillAvatar");
-      const labelEl = document.getElementById("pillLabel");
-      const menuName = document.getElementById("menuName");
-      const menuEmail = document.getElementById("menuEmail");
-
+      const t = I18N[currentLang], user = auth.currentUser;
+      const avatarEl = document.getElementById("pillAvatar"), labelEl = document.getElementById("pillLabel");
       if (user) {
-        const photoUrl = user.photoURL || FALLBACK_AVATAR;
-        avatarEl.innerHTML = `<img src="${esc(photoUrl)}" alt="avatar" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+        avatarEl.innerHTML = `<img src="${esc(user.photoURL || FALLBACK_AVATAR)}" alt="avatar" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
         labelEl.textContent = user.displayName || user.email.split("@")[0];
-        menuName.textContent = user.displayName || "Account";
-        menuEmail.textContent = `${user.email} · ${isOwner ? t.ownerTag : t.noRights}`;
+        document.getElementById("menuName").textContent = user.displayName || "Account";
+        document.getElementById("menuEmail").textContent = `${user.email} · ${isOwner ? t.ownerTag : t.noRights}`;
         document.getElementById("menuLogoutBtn").style.display = "flex";
         document.getElementById("menuEditBtn").style.display = isOwner ? "flex" : "none";
         document.getElementById("authStatus").textContent = `${user.email} (${isOwner ? t.ownerTag : t.noRights})`;
       } else {
         avatarEl.textContent = "TK";
         labelEl.textContent = t.guestPill;
-        menuName.textContent = t.guestMenu;
-        menuEmail.textContent = "Firebase Auth";
+        document.getElementById("menuName").textContent = t.guestMenu;
+        document.getElementById("menuEmail").textContent = "Firebase Auth";
         document.getElementById("menuLogoutBtn").style.display = "none";
         document.getElementById("menuEditBtn").style.display = "none";
         document.getElementById("authStatus").textContent = t.guestMenu;
@@ -573,54 +591,39 @@
       document.getElementById("lblMenuLogout").textContent = t.menuLogout;
     }
 
+    const renderList = items => (items || []).map(x => `<div class="item"><div class="item-top"><span>${esc(x.title)}</span><span class="meta">${esc(x.period)}</span></div><div class="bio">${esc(x.detail)}</div></div>`).join("");
+
     function render() {
       const rtl = currentLang === "ar" || currentLang === "ur";
       document.documentElement.lang = currentLang;
       document.documentElement.dir = rtl ? "rtl" : "ltr";
-      const t = I18N[currentLang];
-      const cv = getActiveCv();
+      const t = I18N[currentLang], cv = getActiveCv();
 
-      document.getElementById("statusBadge").textContent = t.badge;
-      document.getElementById("lblSkills").textContent = t.skills;
-      document.getElementById("lblContact").textContent = t.contact;
-      document.getElementById("lblExp").textContent = t.exp;
-      document.getElementById("lblProj").textContent = t.proj;
-      document.getElementById("toggleEditBtn").textContent = t.edit;
-      document.getElementById("printBtn").textContent = t.print;
-      document.getElementById("exportJsonBtn").textContent = t.export;
-      document.getElementById("saveCvBtn").textContent = t.save;
-      document.getElementById("resetCvBtn").textContent = t.reset;
-      document.getElementById("closeModalBtn").textContent = t.close;
-      document.getElementById("cancelModalBtn").textContent = t.cancel;
-      document.getElementById("editorTitle").textContent = t.editorTitle;
-      document.getElementById("lblPhotoUpload").textContent = t.photoUpload;
-      document.getElementById("lblPhotoUrl").textContent = t.photoUrl;
-      document.getElementById("lblInName").textContent = t.inName;
-      document.getElementById("lblInRole").textContent = t.inRole;
-      document.getElementById("lblInContact").textContent = t.inContact;
-      document.getElementById("lblInSkills").textContent = t.inSkills;
-      document.getElementById("lblInLinks").textContent = t.inLinks;
-      document.getElementById("lblInBio").textContent = t.inBio;
-      document.getElementById("lblInExp").textContent = t.inExp;
-      document.getElementById("lblInProj").textContent = t.inProj;
-      document.getElementById("footerCredit").textContent = t.footer;
+      for (const [id, val] of [
+        ["statusBadge", t.badge], ["lblSkills", t.skills], ["lblLangs", t.langs], ["lblContact", t.contact],
+        ["lblExp", t.exp], ["lblEdu", t.edu], ["lblProj", t.proj], ["lblCerts", t.certs],
+        ["toggleEditBtn", t.edit], ["printBtn", t.print], ["exportJsonBtn", t.export], ["importJsonBtn", t.importJson],
+        ["saveCvBtn", t.save], ["resetCvBtn", t.reset], ["closeModalBtn", t.close], ["cancelModalBtn", t.cancel],
+        ["editorTitle", t.editorTitle], ["lblPhotoUpload", t.photoUpload], ["lblPhotoUrl", t.photoUrl],
+        ["lblInName", t.inName], ["lblInRole", t.inRole], ["lblInContact", t.inContact],
+        ["lblInSkills", t.inSkills], ["lblInLangs", t.inLangs], ["lblInCerts", t.inCerts], ["lblInLinks", t.inLinks],
+        ["lblInBio", t.inBio], ["lblInExp", t.inExp], ["lblInEdu", t.inEdu], ["lblInProj", t.inProj],
+        ["footerCredit", t.footer], ["cvName", cv.name], ["cvRole", cv.role], ["cvBio", cv.bio], ["contactInfo", cv.contact]
+      ]) document.getElementById(id).textContent = val;
 
       document.getElementById("cvPhoto").src = cv.photo;
       document.getElementById("cvPhoto").onerror = () => { document.getElementById("cvPhoto").src = FALLBACK_AVATAR; };
-      document.getElementById("cvName").textContent = cv.name;
-      document.getElementById("cvRole").textContent = cv.role;
-      document.getElementById("cvBio").textContent = cv.bio;
-      document.getElementById("contactInfo").textContent = cv.contact;
-
-      document.getElementById("socialLinks").innerHTML = cv.links
-        .map(l => `<a class="link-chip" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
+      document.getElementById("socialLinks").innerHTML = cv.links.map(l => `<a class="link-chip" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
       document.getElementById("skillChips").innerHTML = cv.skills.map(s => `<span class="chip">${esc(s)}</span>`).join("");
-      document.getElementById("expList").innerHTML = cv.exp.map(e => `<div class="item"><div class="item-top"><span>${esc(e.title)}</span><span class="meta">${esc(e.period)}</span></div><div class="bio">${esc(e.detail)}</div></div>`).join("");
-      document.getElementById("projList").innerHTML = cv.proj.map(p => `<div class="item"><div class="item-top"><span>${esc(p.title)}</span><span class="meta">${esc(p.period)}</span></div><div class="bio">${esc(p.detail)}</div></div>`).join("");
+      document.getElementById("langChips").innerHTML = cv.langs.map(s => `<span class="chip">${esc(s)}</span>`).join("");
+      document.getElementById("certChips").innerHTML = cv.certs.map(s => `<span class="chip">${esc(s)}</span>`).join("");
+      document.getElementById("expList").innerHTML = renderList(cv.exp);
+      document.getElementById("eduList").innerHTML = renderList(cv.edu);
+      document.getElementById("projList").innerHTML = renderList(cv.proj);
 
       document.getElementById("toggleEditBtn").style.display = isOwner ? "" : "none";
+      document.getElementById("importJsonBtn").style.display = isOwner ? "" : "none";
       if (!isOwner) closeEditorModal();
-
       renderAccountPill();
       updateClocks();
     }
@@ -629,7 +632,7 @@
       try {
         const snap = await getDoc(doc(db, ...DOC_PATH));
         if (snap.exists()) cloudCv = snap.data();
-      } catch (e) { console.warn("Load error:", e); }
+      } catch (e) { console.warn(e); }
       render();
     }
 
@@ -643,17 +646,27 @@
       document.getElementById("inRole").value = cv.role;
       document.getElementById("inContact").value = cv.contact;
       document.getElementById("inSkills").value = cv.skills.join(", ");
+      document.getElementById("inLangs").value = cv.langs.join(", ");
+      document.getElementById("inCerts").value = cv.certs.join(", ");
       document.getElementById("inLinks").value = cv.links.map(l => `${l.label} | ${l.url}`).join(", ");
       document.getElementById("inBio").value = cv.bio;
       document.getElementById("inExp").value = cv.exp.map(e => `${e.title} | ${e.period} | ${e.detail}`).join("\n");
+      document.getElementById("inEdu").value = cv.edu.map(e => `${e.title} | ${e.period} | ${e.detail}`).join("\n");
       document.getElementById("inProj").value = cv.proj.map(p => `${p.title} | ${p.period} | ${p.detail}`).join("\n");
       document.getElementById("toastMsg").textContent = "";
       document.getElementById("editorModal").classList.add("open");
     }
 
-    function closeEditorModal() {
-      document.getElementById("editorModal").classList.remove("open");
-    }
+    const closeEditorModal = () => document.getElementById("editorModal").classList.remove("open");
+    const splitCsv = id => document.getElementById(id).value.split(",").map(s => s.trim()).filter(Boolean);
+    const parseLines = txt => txt.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+      const [title = "", period = "", detail = ""] = line.split("|").map(s => s.trim());
+      return { title, period, detail };
+    });
+    const parseLinks = txt => txt.split(",").map(s => s.trim()).filter(Boolean).map(part => {
+      const [label = "Link", url = ""] = part.split("|").map(s => s.trim());
+      return { label, url };
+    });
 
     function compressImageFile(file) {
       return new Promise((resolve, reject) => {
@@ -661,39 +674,23 @@
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const maxSize = 320;
+            const maxSize = 280;
             let { width, height } = img;
             if (width > height && width > maxSize) { height = Math.round(height * maxSize / width); width = maxSize; }
             else if (height > maxSize) { width = Math.round(width * maxSize / height); height = maxSize; }
             const canvas = document.createElement("canvas");
             canvas.width = width; canvas.height = height;
             canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL("image/jpeg", 0.78));
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
           };
-          img.onerror = reject;
-          img.src = reader.result;
+          img.onerror = reject; img.src = reader.result;
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.onerror = reject; reader.readAsDataURL(file);
       });
     }
 
-    const parseLines = txt => txt.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
-      const [title = "", period = "", detail = ""] = line.split("|").map(s => s.trim());
-      return { title, period, detail };
-    });
-
-    const parseLinks = txt => txt.split(",").map(s => s.trim()).filter(Boolean).map(part => {
-      const [label = "Link", url = ""] = part.split("|").map(s => s.trim());
-      return { label, url };
-    });
-
-    // Account Menu
     const accountMenu = document.getElementById("accountMenu");
-    document.getElementById("accountPillBtn").addEventListener("click", e => {
-      e.stopPropagation();
-      accountMenu.classList.toggle("open");
-    });
+    document.getElementById("accountPillBtn").addEventListener("click", e => { e.stopPropagation(); accountMenu.classList.toggle("open"); });
     document.addEventListener("click", () => accountMenu.classList.remove("open"));
 
     async function switchOrLogin() {
@@ -701,20 +698,16 @@
       try {
         if (auth.currentUser) await signOut(auth);
         await signInWithPopup(auth, provider);
-      } catch (e) {
-        alert(t.loginFail + e.message);
-      }
+      } catch (e) { alert(t.loginFail + e.message); }
     }
 
     document.getElementById("menuSwitchBtn").addEventListener("click", switchOrLogin);
     document.getElementById("menuLogoutBtn").addEventListener("click", () => signOut(auth));
-    document.getElementById("menuEditBtn").addEventListener("click", () => {
-      if (!isOwner) return alert(I18N[currentLang].ownerOnly);
-      openEditorModal();
-    });
+    document.getElementById("menuEditBtn").addEventListener("click", () => isOwner && openEditorModal());
 
     onAuthStateChanged(auth, user => {
-      isOwner = Boolean(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+      const email = user?.email?.toLowerCase() || "";
+      isOwner = ADMIN_EMAILS.map(e => e.toLowerCase()).includes(email);
       render();
     });
 
@@ -726,15 +719,10 @@
       });
     });
 
-    document.getElementById("toggleEditBtn").addEventListener("click", () => {
-      if (!isOwner) return alert(I18N[currentLang].ownerOnly);
-      openEditorModal();
-    });
+    document.getElementById("toggleEditBtn").addEventListener("click", () => isOwner && openEditorModal());
     document.getElementById("closeModalBtn").addEventListener("click", closeEditorModal);
     document.getElementById("cancelModalBtn").addEventListener("click", closeEditorModal);
-    document.getElementById("editorModal").addEventListener("click", e => {
-      if (e.target.id === "editorModal") closeEditorModal();
-    });
+    document.getElementById("editorModal").addEventListener("click", e => { if (e.target.id === "editorModal") closeEditorModal(); });
 
     document.getElementById("inPhotoFile").addEventListener("change", async e => {
       const file = e.target.files?.[0];
@@ -743,13 +731,9 @@
       document.getElementById("previewPhoto").src = draftPhoto;
       document.getElementById("inPhotoUrl").value = "";
     });
-
     document.getElementById("inPhotoUrl").addEventListener("input", e => {
       const val = e.target.value.trim();
-      if (val) {
-        draftPhoto = val;
-        document.getElementById("previewPhoto").src = val;
-      }
+      if (val) { draftPhoto = val; document.getElementById("previewPhoto").src = val; }
     });
 
     document.getElementById("saveCvBtn").addEventListener("click", async () => {
@@ -757,13 +741,16 @@
       if (!isOwner) return alert(t.ownerOnly);
       const nextData = {
         name: document.getElementById("inName").value.trim() || DEFAULT_CV.name,
-        photo: (document.getElementById("inPhotoUrl").value.trim() || draftPhoto || FALLBACK_AVATAR),
+        photo: document.getElementById("inPhotoUrl").value.trim() || draftPhoto || FALLBACK_AVATAR,
         role: document.getElementById("inRole").value.trim(),
         contact: document.getElementById("inContact").value.trim(),
-        skills: document.getElementById("inSkills").value.split(",").map(s => s.trim()).filter(Boolean),
+        skills: splitCsv("inSkills"),
+        langs: splitCsv("inLangs"),
+        certs: splitCsv("inCerts"),
         links: parseLinks(document.getElementById("inLinks").value),
         bio: document.getElementById("inBio").value.trim(),
         exp: parseLines(document.getElementById("inExp").value),
+        edu: parseLines(document.getElementById("inEdu").value),
         proj: parseLines(document.getElementById("inProj").value)
       };
       try {
@@ -771,24 +758,20 @@
         cloudCv = nextData;
         document.getElementById("toastMsg").textContent = t.savedMsg;
         render();
-      } catch (e) {
-        alert(t.saveFail + e.message);
-      }
+      } catch (e) { alert(t.saveFail + e.message); }
     });
 
     document.getElementById("resetCvBtn").addEventListener("click", async () => {
       const t = I18N[currentLang];
       if (!isOwner) return alert(t.ownerOnly);
       const fresh = {
-        name: DEFAULT_CV.name, photo: FALLBACK_AVATAR,
-        role: t.roleDefault, bio: t.bioDefault, contact: t.contactDefault,
-        skills: DEFAULT_CV.skills, links: DEFAULT_CV.links,
-        exp: t.expDefault, proj: t.projDefault
+        name: DEFAULT_CV.name, photo: FALLBACK_AVATAR, role: t.roleDefault, bio: t.bioDefault, contact: t.contactDefault,
+        skills: DEFAULT_CV.skills, langs: DEFAULT_CV.langs, certs: DEFAULT_CV.certs, links: DEFAULT_CV.links,
+        exp: t.expDefault, edu: t.eduDefault, proj: t.projDefault
       };
       try {
         await setDoc(doc(db, ...DOC_PATH), fresh);
-        cloudCv = fresh;
-        openEditorModal();
+        cloudCv = fresh; openEditorModal();
         document.getElementById("toastMsg").textContent = t.resetMsg;
         render();
       } catch (e) { alert(t.saveFail + e.message); }
@@ -801,6 +784,18 @@
       const a = document.createElement("a");
       a.href = url; a.download = "cv-backup.json"; a.click();
       URL.revokeObjectURL(url);
+    });
+    document.getElementById("importJsonBtn").addEventListener("click", () => document.getElementById("importJsonFile").click());
+    document.getElementById("importJsonFile").addEventListener("change", async e => {
+      const file = e.target.files?.[0];
+      if (!file || !isOwner) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        cloudCv = { ...DEFAULT_CV, ...parsed };
+        openEditorModal();
+        document.getElementById("toastMsg").textContent = I18N[currentLang].importedMsg;
+        render();
+      } catch { alert("Invalid JSON"); }
     });
 
     render();
