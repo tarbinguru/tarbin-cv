@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TK · Tech Profile & CV</title>
+  <title>TK · Tech Profile & Access Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -18,6 +18,7 @@
       --accent: #0e6b6e;
       --accent-2: #c85a32;
       --ok: #1f7a4c;
+      --ban: #991b1b;
       --mono: 'IBM Plex Mono', monospace;
       --sans: 'Space Grotesk', 'Noto Sans Myanmar', 'Noto Sans Thai', 'Noto Sans Arabic', sans-serif;
     }
@@ -35,39 +36,19 @@
     }
     .app { max-width: 1040px; margin: 0 auto; }
 
-    /* Compact Top Strip (2 tidy rows on mobile) */
+    /* Top Strip */
     .top-strip {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background: var(--ink);
-      color: #f4f2ec;
-      padding: 9px 12px;
-      border-radius: 14px;
-      margin-bottom: 12px;
-      font-family: var(--mono);
-      font-size: 11px;
+      display: flex; flex-direction: column; gap: 8px;
+      background: var(--ink); color: #f4f2ec;
+      padding: 9px 12px; border-radius: 14px; margin-bottom: 12px;
+      font-family: var(--mono); font-size: 11px;
     }
-    .top-row-main {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .top-left-compact {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
+    .top-row-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .top-left-compact { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .star-flag {
-      width: 34px;
-      height: 22px;
-      flex-shrink: 0;
-      transform-origin: left center;
-      animation: flagWave 2.4s ease-in-out infinite;
-      border-radius: 3px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+      width: 34px; height: 22px; flex-shrink: 0;
+      transform-origin: left center; animation: flagWave 2.4s ease-in-out infinite;
+      border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,0.35);
     }
     @keyframes flagWave {
       0%, 100% { transform: skewY(0deg) scaleX(1); }
@@ -75,63 +56,37 @@
       50% { transform: skewY(4deg) scaleX(1.01); }
       75% { transform: skewY(-3deg) scaleX(0.99); }
     }
-    .mini-clocks {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      font-size: 10.5px;
-    }
+    .mini-clocks { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 10.5px; }
     .mini-clock {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(255,255,255,0.09);
-      padding: 3px 7px;
-      border-radius: 6px;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(255,255,255,0.09); padding: 3px 7px; border-radius: 6px; white-space: nowrap;
     }
     .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
 
-    .lang-bar {
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 1px;
-    }
+    .lang-bar { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
     .lang-bar::-webkit-scrollbar { display: none; }
     .lang-btn {
-      border: 1px solid rgba(255,255,255,0.2);
-      background: transparent;
-      color: #f4f2ec;
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex: 1 0 auto;
+      border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #f4f2ec;
+      padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; white-space: nowrap; flex: 1 0 auto;
     }
     .lang-btn.active { background: var(--accent-2); border-color: var(--accent-2); color: #fff; font-weight: 600; }
 
-    /* Account Pill (Right corner) */
+    /* Account Pill */
     .account-box { position: relative; flex-shrink: 0; }
     .account-pill {
       display: inline-flex; align-items: center; gap: 6px;
       background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.24);
       color: #fff; padding: 3px 8px 3px 4px; border-radius: 999px;
-      cursor: pointer; font-family: var(--sans); font-size: 11px; font-weight: 600;
-      max-width: 145px;
+      cursor: pointer; font-family: var(--sans); font-size: 11px; font-weight: 600; max-width: 150px;
     }
     .pill-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .avatar-sm {
       width: 22px; height: 22px; border-radius: 50%; object-fit: cover;
-      background: var(--accent); display: grid; place-items: center; color: #fff; font-size: 10px;
-      flex-shrink: 0;
+      background: var(--accent); display: grid; place-items: center; color: #fff; font-size: 10px; flex-shrink: 0;
     }
     .account-menu {
       display: none; position: absolute; right: 0; top: calc(100% + 7px);
-      width: 245px; background: var(--paper); color: var(--ink);
+      width: 255px; background: var(--paper); color: var(--ink);
       border: 1.5px solid var(--line); border-radius: 14px;
       box-shadow: 0 18px 40px rgba(0,0,0,0.25); padding: 8px; z-index: 2000;
     }
@@ -147,6 +102,24 @@
     }
     .menu-item:hover { background: var(--panel); }
     .menu-item.danger { color: var(--accent-2); }
+
+    /* Nav Tabs */
+    .nav-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1.5px solid var(--line); background: var(--paper); color: var(--ink);
+      padding: 7px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Status Banner */
+    .access-banner {
+      display: none; margin-bottom: 12px; padding: 12px 14px; border-radius: 14px;
+      border: 1.5px solid var(--line); background: var(--paper); font-size: 13px;
+    }
+    .access-banner.show { display: block; }
+    .access-banner.pending { border-color: #d97706; background: #fffbeb; color: #92400e; }
+    .access-banner.banned { border-color: var(--ban); background: #fef2f2; color: var(--ban); }
+    .access-banner.ok { border-color: var(--ok); background: #ecfdf5; color: #065f46; }
 
     /* Layout */
     .grid { display: grid; grid-template-columns: 320px 1fr; gap: 12px; }
@@ -172,11 +145,10 @@
     }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn.warn { border-color: var(--accent-2); color: var(--accent-2); }
+    .btn.danger { border-color: var(--ban); color: var(--ban); }
     .btn.ghost { border-color: var(--line); color: var(--muted); }
-    h2 {
-      margin: 0 0 10px; font-size: 13.5px; color: var(--accent);
-      border-bottom: 1px dashed var(--line); padding-bottom: 6px;
-    }
+    .btn.sm { padding: 5px 8px; font-size: 11px; border-radius: 7px; }
+    h2 { margin: 0 0 10px; font-size: 13.5px; color: var(--accent); border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip { background: var(--panel); border: 1px solid var(--line); padding: 4px 9px; border-radius: 8px; font-size: 12.5px; }
     .item { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 9px; }
@@ -190,6 +162,23 @@
       border: 1px solid rgba(14,107,110,0.25); padding: 4px 9px; border-radius: 8px;
     }
 
+    /* Client Manager Table */
+    .client-add-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .client-add-row input { flex: 1; min-width: 190px; }
+    .client-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line);
+      border-radius: 11px; padding: 10px 12px; margin-bottom: 8px; font-size: 12.5px;
+    }
+    .st-pill {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      font-family: var(--mono);
+    }
+    .st-approved { background: #dcfce7; color: #166534; }
+    .st-pending { background: #fef3c7; color: #92400e; }
+    .st-removed { background: #e5e7eb; color: #374151; }
+    .st-banned { background: #fee2e2; color: #991b1b; }
+
     /* Popup Modal */
     .modal-backdrop {
       display: none; position: fixed; inset: 0;
@@ -199,7 +188,7 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 780px; max-height: 92vh; overflow-y: auto;
+      width: 100%; max-width: 800px; max-height: 92vh; overflow-y: auto;
       background: var(--paper); border: 2px solid var(--accent); border-radius: 18px;
       padding: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.3);
     }
@@ -234,7 +223,7 @@
     }
     @media print {
       body { background: #fff; padding: 0; }
-      .top-strip, .toolbar, .modal-backdrop, .footer { display: none !important; }
+      .top-strip, .nav-tabs, .access-banner, .toolbar, .modal-backdrop, .footer { display: none !important; }
       .card { border: 1px solid #ccc; }
     }
   </style>
@@ -266,6 +255,7 @@
               <div class="menu-sub" id="menuEmail"></div>
             </div>
             <button class="menu-item" id="menuEditBtn" type="button" style="display:none;"><span id="lblMenuEdit"></span><span>✎</span></button>
+            <button class="menu-item" id="menuClientsBtn" type="button" style="display:none;"><span id="lblMenuClients"></span><span>👥</span></button>
             <button class="menu-item" id="menuSwitchBtn" type="button"><span id="lblMenuSwitch"></span><span>⇄</span></button>
             <button class="menu-item danger" id="menuLogoutBtn" type="button" style="display:none;"><span id="lblMenuLogout"></span><span>⎋</span></button>
           </div>
@@ -281,7 +271,15 @@
       </div>
     </div>
 
-    <div class="grid">
+    <div class="nav-tabs">
+      <button class="tab-btn active" id="tabCvBtn" type="button"></button>
+      <button class="tab-btn" id="tabHubBtn" type="button"></button>
+    </div>
+
+    <div class="access-banner" id="accessBanner"></div>
+
+    <!-- CV View -->
+    <div class="grid" id="cvView">
       <aside class="sidebar">
         <section class="card">
           <div class="badge" id="statusBadge"></div>
@@ -296,6 +294,7 @@
           <div class="links-row" id="socialLinks"></div>
           <div class="toolbar">
             <button class="btn primary" id="toggleEditBtn" style="display:none;"></button>
+            <button class="btn" id="openClientsBtn" style="display:none;"></button>
             <button class="btn" id="printBtn"></button>
             <button class="btn" id="exportJsonBtn"></button>
             <button class="btn ghost" id="importJsonBtn" style="display:none;"></button>
@@ -303,41 +302,34 @@
           </div>
         </section>
 
-        <section class="card">
-          <h2 id="lblSkills"></h2>
-          <div class="chips" id="skillChips"></div>
-        </section>
-
-        <section class="card">
-          <h2 id="lblLangs"></h2>
-          <div class="chips" id="langChips"></div>
-        </section>
-
-        <section class="card">
-          <h2 id="lblContact"></h2>
-          <div class="meta" id="contactInfo"></div>
-        </section>
+        <section class="card"><h2 id="lblSkills"></h2><div class="chips" id="skillChips"></div></section>
+        <section class="card"><h2 id="lblLangs"></h2><div class="chips" id="langChips"></div></section>
+        <section class="card"><h2 id="lblContact"></h2><div class="meta" id="contactInfo"></div></section>
       </aside>
 
       <main class="stack-col">
-        <section class="card">
-          <h2 id="lblExp"></h2>
-          <div id="expList"></div>
-        </section>
-        <section class="card">
-          <h2 id="lblEdu"></h2>
-          <div id="eduList"></div>
-        </section>
-        <section class="card">
-          <h2 id="lblProj"></h2>
-          <div id="projList"></div>
-        </section>
-        <section class="card">
-          <h2 id="lblCerts"></h2>
-          <div class="chips" id="certChips"></div>
-        </section>
+        <section class="card"><h2 id="lblExp"></h2><div id="expList"></div></section>
+        <section class="card"><h2 id="lblEdu"></h2><div id="eduList"></div></section>
+        <section class="card"><h2 id="lblProj"></h2><div id="projList"></div></section>
+        <section class="card"><h2 id="lblCerts"></h2><div class="chips" id="certChips"></div></section>
       </main>
     </div>
+
+    <!-- Approved Member Hub View -->
+    <section class="card" id="hubView" style="display:none;">
+      <h2 id="hubTitle"></h2>
+      <p class="bio" id="hubDesc"></p>
+      <div class="grid" style="margin-top:12px;">
+        <div class="item">
+          <div class="item-top"><span>AI Chat (Free Limit Proxy)</span><span class="meta">Phase 2</span></div>
+          <div class="bio" id="hubChatNote"></div>
+        </div>
+        <div class="item">
+          <div class="item-top"><span>Image Generator (Free Limit)</span><span class="meta">Phase 2</span></div>
+          <div class="bio" id="hubImgNote"></div>
+        </div>
+      </div>
+    </section>
 
     <footer class="footer">
       <span id="footerCredit"></span>
@@ -345,14 +337,13 @@
     </footer>
   </div>
 
-  <!-- Popup Editor Modal -->
-  <div class="modal-backdrop" id="editorModal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+  <!-- Popup 1: CV Editor Modal -->
+  <div class="modal-backdrop" id="editorModal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
         <h2 id="editorTitle"></h2>
         <button class="btn ghost" id="closeModalBtn" type="button"></button>
       </div>
-
       <div class="photo-picker">
         <img id="previewPhoto" alt="Preview" />
         <div style="flex:1; min-width:200px;">
@@ -364,7 +355,6 @@
           </div>
         </div>
       </div>
-
       <div class="editor-grid">
         <div><label for="inName" id="lblInName"></label><input id="inName" /></div>
         <div><label for="inRole" id="lblInRole"></label><input id="inRole" /></div>
@@ -372,7 +362,7 @@
         <div><label for="inSkills" id="lblInSkills"></label><input id="inSkills" /></div>
         <div><label for="inLangs" id="lblInLangs"></label><input id="inLangs" /></div>
         <div><label for="inCerts" id="lblInCerts"></label><input id="inCerts" /></div>
-        <div><label for="inLinks" id="lblInLinks"></label><input id="inLinks" placeholder="GitHub | https://..., FB | https://..." /></div>
+        <div><label for="inLinks" id="lblInLinks"></label><input id="inLinks" placeholder="GitHub | https://..." /></div>
       </div>
       <div style="margin-top:10px;"><label for="inBio" id="lblInBio"></label><textarea id="inBio"></textarea></div>
       <div class="editor-grid" style="margin-top:10px;">
@@ -389,10 +379,30 @@
     </div>
   </div>
 
+  <!-- Popup 2: Admin Client Manager Modal -->
+  <div class="modal-backdrop" id="clientsModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="clientsTitle"></h2>
+        <button class="btn ghost" id="closeClientsBtn" type="button"></button>
+      </div>
+      <div class="client-add-row">
+        <input id="inClientEmail" type="email" placeholder="client@gmail.com" />
+        <input id="inClientNote" placeholder="မှတ်ချက် (ဥပမာ VIP / 1 month)" style="max-width:220px;" />
+        <button class="btn primary" id="addClientBtn" type="button"></button>
+        <button class="btn ghost" id="refreshClientsBtn" type="button">↻</button>
+      </div>
+      <div id="clientListBox"></div>
+      <div class="toast" id="clientToast"></div>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, collection, getDocs, updateDoc, deleteDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const ADMIN_EMAILS = ["tarbinguru@gmail.com"];
     const FIREBASE_CONFIG = {
@@ -415,35 +425,34 @@
 
     const I18N = {
       my: {
-        badge: "တိုက်ရိုက် Cloud CV",
-        roleDefault: "စက်ပစ္စည်းစစ်ဆေးရေး · Automation · Mobile Web",
-        bioDefault: "ပေါ့ပါးတဲ့ Web Tool များ၊ ပြုပြင်ရေးလုပ်ငန်းစဉ်များနှင့် အလိုအလျောက် ဗီဒီယိုစနစ်များကို လက်တွေ့တည်ဆောက်နေသူ။",
+        badge: "တိုက်ရိုက် Cloud CV", roleDefault: "စက်ပစ္စည်းစစ်ဆေးရေး · Automation · Mobile Web",
+        bioDefault: "ပေါ့ပါးတဲ့ Web Tool များ၊ ပြုပြင်ရေးလုပ်ငန်းစဉ်များနှင့် အလိုအလျောက် စနစ်များကို လက်တွေ့တည်ဆောက်နေသူ။",
         contactDefault: "tarbinguru@gmail.com · ထိုင်းနိုင်ငံ (UTC+7)",
         expDefault: [{ title: "နည်းပညာနှင့် အလှည့်ကျလုပ်ငန်းစဉ်", period: "၂၀၂၆", detail: "စစ်ဆေးမှုများ၊ စစ်ဆေးစာရင်းများနှင့် နေ့စဉ်လုပ်ငန်းညှိနှိုင်းခြင်း။" }],
         eduDefault: [{ title: "ကိုယ်ပိုင်လေ့လာမှု / နည်းပညာလက်တွေ့", period: "၂၀၂၅ - ၂၀၂၆", detail: "Mobile Web, AI Workflows နှင့် Device Diagnostics" }],
-        projDefault: [{ title: "ဘာသာစုံ Cloud CV", period: "HTML · Firebase", detail: "အများပြည်သူ ကြည့်ရန်သာရပြီး ပိုင်ရှင်သာ Cloud တွင် ပြင်ဆင်သိမ်းဆည်းနိုင်သော CV။" }],
+        projDefault: [{ title: "ဘာသာစုံ Cloud CV & Portal", period: "HTML · Firebase", detail: "အများပြည်သူ ကြည့်ရန်သာရပြီး Invite-Only Client Access ပါဝင်သော စနစ်။" }],
         skills: "ကျွမ်းကျင်မှုများ", langs: "ဘာသာစကားများ", contact: "ဆက်သွယ်ရန်",
-        exp: "လုပ်ငန်းအတွေ့အကြုံ", edu: "ပညာရေး", proj: "ပရောဂျက်များ", certs: "လက်မှတ်များ / အောင်မြင်မှုများ",
-        edit: "CV ပြင်ရန်", print: "PDF သိမ်း / ပရင့်", export: "JSON ထုတ်ရန်", importJson: "JSON တင်ရန်",
-        save: "Cloud မှာ သိမ်းမည်", reset: "မူလအတိုင်းပြန်ထားမည်", close: "ပိတ်မည်", cancel: "မလုပ်တော့ပါ",
-        editorTitle: "ပိုင်ရှင် CV တည်းဖြတ်ရန်",
-        photoUpload: "ဖုန်းထဲက ပုံရွေးရန် (ချုံ့ပေးမည်)", photoUrl: "သို့မဟုတ် ပုံ Link (URL)",
-        inName: "အမည်", inRole: "ရာထူး / ခေါင်းစဉ်", inContact: "ဆက်သွယ်ရန်",
-        inSkills: "ကျွမ်းကျင်မှု (ကော်မာခြား)", inLangs: "ဘာသာစကား (ကော်မာခြား)", inCerts: "လက်မှတ်များ (ကော်မာခြား)",
-        inLinks: "လင့်ခ်များ (အမည် | URL, ကော်မာခြား)",
-        inBio: "ကိုယ်ရေးအကျဉ်း",
-        inExp: "အတွေ့အကြုံ (ခေါင်းစဉ် | ကာလ | အသေးစိတ်)",
-        inEdu: "ပညာရေး (ကျောင်း/ဘွဲ့ | ကာလ | အသေးစိတ်)",
-        inProj: "ပရောဂျက်များ (အမည် | နည်းပညာ | အသေးစိတ်)",
-        th: "TH", mm: "MM",
-        guestPill: "ဝင်ရန်", guestMenu: "ဧည့်သည် (ကြည့်ရန်သာ)",
-        ownerTag: "ပိုင်ရှင်", noRights: "ပြင်ခွင့်မရှိပါ",
-        menuEdit: "CV ပြင်ရန်", menuSwitch: "အကောင့်ပြောင်းရန်", menuLogout: "ထွက်ရန်",
-        footer: "Developed by Tarbin · Firebase Read-Only CV",
-        savedMsg: "Firestore ထဲ သိမ်းပြီးပါပြီ။", resetMsg: "မူလအတိုင်း ပြန်ထားပြီးပါပြီ။",
-        importedMsg: "JSON ထည့်ပြီးပါပြီ (Save နှိပ်မှ Cloud မှာ သိမ်းမည်)။",
-        ownerOnly: "ပိုင်ရှင်သာ ပြင်ဆင်ခွင့်ရှိပါသည်။",
-        loginFail: "ဝင်ရောက်မှု မအောင်မြင်ပါ: ", saveFail: "သိမ်းဆည်းမှု မအောင်မြင်ပါ: "
+        exp: "လုပ်ငန်းအတွေ့အကြုံ", edu: "ပညာရေး", proj: "ပရောဂျက်များ", certs: "လက်မှတ်များ",
+        tabCv: "CV", tabHub: "Member Hub",
+        hubTitle: "ခွင့်ပြုချက်ရ Client Hub", hubDesc: "Admin က Approve လုပ်ပေးထားသော အကောင့်များသာ ဝင်ရောက်သုံးစွဲနိုင်သည်။",
+        hubChatNote: "API Key လုံခြုံရေးအတွက် Backend Proxy ချိတ်ပြီးမှ တစ်နေ့စာ Limit နဲ့ ဖွင့်ပေးမည်။",
+        hubImgNote: "Free Quota ကာကွယ်ရန် Client အလိုက် နေ့စဉ် ပုံထုတ်အရေအတွက် ကန့်သတ်မည်။",
+        edit: "CV ပြင်ရန်", clientsBtn: "Client စီမံရန်", print: "PDF", export: "JSON ထုတ်", importJson: "JSON တင်",
+        save: "Cloud မှာ သိမ်းမည်", reset: "မူလအတိုင်း", close: "ပိတ်မည်", cancel: "မလုပ်တော့ပါ",
+        editorTitle: "ပိုင်ရှင် CV တည်းဖြတ်ရန်", clientsTitle: "Client ဝင်ခွင့် စီမံခန့်ခွဲရန် (Add / Approve / Ban)",
+        addClient: "ထည့်မည် (Approve)", photoUpload: "ဖုန်းထဲက ပုံရွေးရန်", photoUrl: "သို့မဟုတ် ပုံ Link",
+        inName: "အမည်", inRole: "ရာထူး", inContact: "ဆက်သွယ်ရန်", inSkills: "ကျွမ်းကျင်မှု", inLangs: "ဘာသာစကား",
+        inCerts: "လက်မှတ်များ", inLinks: "လင့်ခ်များ", inBio: "ကိုယ်ရေးအကျဉ်း", inExp: "အတွေ့အကြုံ", inEdu: "ပညာရေး", inProj: "ပရောဂျက်များ",
+        th: "TH", mm: "MM", guestPill: "ဝင်ရန်", guestMenu: "ဧည့်သည်", ownerTag: "Admin", clientTag: "Approved",
+        pendingTag: "Pending", bannedTag: "Banned", removedTag: "Removed",
+        menuEdit: "CV ပြင်ရန်", menuClients: "Client စီမံရန်", menuSwitch: "အကောင့်ပြောင်းရန်", menuLogout: "ထွက်ရန်",
+        footer: "Developed by Tarbin · Firebase Protected Portal",
+        bannerPending: "သင့်အကောင့်အတွက် ဝင်ခွင့်တောင်းဆိုမှု (Pending) ရောက်နေပါသည်။ Admin Approve လုပ်ပေးမှ Member Hub ဖွင့်မည်။",
+        bannerBanned: "သင့်အကောင့်ကို ယာယီပိတ်ပင်ထားပါသည်။",
+        bannerRemoved: "သင့်အကောင့် ဝင်ခွင့်ကို ဖြုတ်ထားပါသည်။",
+        bannerOk: "သင့်အကောင့် ခွင့်ပြုချက်ရရှိထားပါသည်။",
+        savedMsg: "သိမ်းပြီးပါပြီ။", resetMsg: "မူလအတိုင်း ပြန်ထားပြီးပါပြီ။", importedMsg: "JSON တင်ပြီးပါပြီ။",
+        clientAdded: "Client ထည့်ပြီးပါပြီ။", clientUpdated: "အခြေအနေ ပြောင်းပြီးပါပြီ။", clientDeleted: "ဖျက်ပြီးပါပြီ။"
       },
       en: {
         badge: "LIVE CLOUD CV", roleDefault: "Device Diagnostics · Automation · Mobile Web",
@@ -451,86 +460,106 @@
         contactDefault: "tarbinguru@gmail.com · Thailand (UTC+7)",
         expDefault: [{ title: "Technical & Shift Operations", period: "2026", detail: "Diagnostics, SOP checklists, and workflow coordination." }],
         eduDefault: [{ title: "Self-Taught Applied Tech", period: "2025 - 2026", detail: "Mobile Web, AI Workflows, and Diagnostics" }],
-        projDefault: [{ title: "Multi-Lang Cloud CV", period: "HTML · Firebase", detail: "Read-only public CV with owner-authenticated cloud saving." }],
-        skills: "Skills", langs: "Languages", contact: "Contact",
-        exp: "Experience", edu: "Education", proj: "Projects", certs: "Certifications",
-        edit: "Edit CV", print: "PDF", export: "Export JSON", importJson: "Import JSON",
+        projDefault: [{ title: "Multi-Lang Cloud CV & Portal", period: "HTML · Firebase", detail: "Public CV with invite-only Firestore client access." }],
+        skills: "Skills", langs: "Languages", contact: "Contact", exp: "Experience", edu: "Education", proj: "Projects", certs: "Certifications",
+        tabCv: "CV", tabHub: "Member Hub",
+        hubTitle: "Approved Client Hub", hubDesc: "Accessible only to admin-approved Google accounts.",
+        hubChatNote: "Will enable daily-limited chat after connecting a secure proxy.",
+        hubImgNote: "Will enforce per-user daily limits to protect free quota.",
+        edit: "Edit CV", clientsBtn: "Clients", print: "PDF", export: "Export JSON", importJson: "Import JSON",
         save: "Save Cloud", reset: "Reset", close: "Close", cancel: "Cancel",
-        editorTitle: "Owner CV Editor",
-        photoUpload: "Upload Photo", photoUrl: "Or Photo URL",
-        inName: "Name", inRole: "Role", inContact: "Contact",
-        inSkills: "Skills (comma)", inLangs: "Languages (comma)", inCerts: "Certifications (comma)",
-        inLinks: "Links (Label | URL, comma)", inBio: "Bio",
-        inExp: "Experience (Title | Period | Detail)", inEdu: "Education (School | Period | Detail)", inProj: "Projects (Name | Stack | Detail)",
-        th: "TH", mm: "MM", guestPill: "Sign In", guestMenu: "Guest (Read-only)",
-        ownerTag: "Owner", noRights: "No rights", menuEdit: "Edit CV", menuSwitch: "Switch", menuLogout: "Logout",
-        footer: "Developed by Tarbin · Firebase Read-Only CV",
-        savedMsg: "Saved to Firestore!", resetMsg: "Reset complete!", importedMsg: "JSON loaded (Save to publish).",
-        ownerOnly: "Owner only.", loginFail: "Login failed: ", saveFail: "Save failed: "
+        editorTitle: "Owner CV Editor", clientsTitle: "Client Access Manager",
+        addClient: "Add (Approve)", photoUpload: "Upload Photo", photoUrl: "Or Photo URL",
+        inName: "Name", inRole: "Role", inContact: "Contact", inSkills: "Skills", inLangs: "Languages",
+        inCerts: "Certifications", inLinks: "Links", inBio: "Bio", inExp: "Experience", inEdu: "Education", inProj: "Projects",
+        th: "TH", mm: "MM", guestPill: "Sign In", guestMenu: "Guest", ownerTag: "Admin", clientTag: "Approved",
+        pendingTag: "Pending", bannedTag: "Banned", removedTag: "Removed",
+        menuEdit: "Edit CV", menuClients: "Manage Clients", menuSwitch: "Switch Account", menuLogout: "Logout",
+        footer: "Developed by Tarbin · Firebase Protected Portal",
+        bannerPending: "Access request is pending admin approval.",
+        bannerBanned: "This account is banned.", bannerRemoved: "Access has been removed.", bannerOk: "Access approved.",
+        savedMsg: "Saved!", resetMsg: "Reset!", importedMsg: "Imported!",
+        clientAdded: "Client added.", clientUpdated: "Status updated.", clientDeleted: "Deleted."
       },
       th: {
-        badge: "เรซูเม่คลาวด์", roleDefault: "ตรวจสอบอุปกรณ์ · ระบบอัตโนมัติ · เว็บมือถือ",
-        bioDefault: "ผู้สร้างเครื่องมือเว็บและระบบสื่ออัตโนมัติ", contactDefault: "tarbinguru@gmail.com · ไทย (UTC+7)",
-        expDefault: [{ title: "งานเทคนิคและกะ", period: "2026", detail: "ตรวจสอบอุปกรณ์และประสานงาน" }],
-        eduDefault: [{ title: "เรียนรู้ด้วยตนเองด้านเทคนิค", period: "2025 - 2026", detail: "Mobile Web และ AI Workflows" }],
-        projDefault: [{ title: "CV คลาวด์หลายภาษา", period: "HTML · Firebase", detail: "อ่านอย่างเดียวสำหรับบุคคลทั่วไป" }],
-        skills: "ทักษะ", langs: "ภาษา", contact: "ติดต่อ",
-        exp: "ประสบการณ์", edu: "การศึกษา", proj: "โปรเจกต์", certs: "ใบรับรอง",
-        edit: "แก้ไข CV", print: "PDF", export: "JSON", importJson: "นำเข้า JSON",
-        save: "บันทึก Cloud", reset: "รีเซ็ต", close: "ปิด", cancel: "ยกเลิก",
-        editorTitle: "แก้ไข CV",
-        photoUpload: "อัปโหลดรูป", photoUrl: "หรือลิงก์รูป",
-        inName: "ชื่อ", inRole: "ตำแหน่ง", inContact: "ติดต่อ",
-        inSkills: "ทักษะ", inLangs: "ภาษา", inCerts: "ใบรับรอง", inLinks: "ลิงก์", inBio: "ประวัติ",
-        inExp: "ประสบการณ์", inEdu: "การศึกษา", inProj: "โปรเจกต์",
-        th: "TH", mm: "MM", guestPill: "เข้าสู่ระบบ", guestMenu: "ผู้เยี่ยมชม",
-        ownerTag: "เจ้าของ", noRights: "ไม่มีสิทธิ์", menuEdit: "แก้ไข", menuSwitch: "สลับบัญชี", menuLogout: "ออก",
-        footer: "Developed by Tarbin · Firebase CV",
-        savedMsg: "บันทึกแล้ว!", resetMsg: "รีเซ็ตแล้ว!", importedMsg: "โหลด JSON แล้ว",
-        ownerOnly: "เจ้าของเท่านั้น", loginFail: "ผิดพลาด: ", saveFail: "ผิดพลาด: "
+        badge: "เรซูเม่คลาวด์", roleDefault: "ตรวจสอบอุปกรณ์ · ระบบอัตโนมัติ", bioDefault: "ผู้สร้างเครื่องมือเว็บและระบบสื่อ",
+        contactDefault: "tarbinguru@gmail.com · ไทย (UTC+7)",
+        expDefault: [{ title: "งานเทคนิค", period: "2026", detail: "ตรวจสอบอุปกรณ์และประสานงาน" }],
+        eduDefault: [{ title: "เรียนรู้ด้วยตนเอง", period: "2025 - 2026", detail: "Mobile Web และ AI Workflows" }],
+        projDefault: [{ title: "CV คลาวด์และพอร์ทัล", period: "HTML · Firebase", detail: "CV สาธารณะพร้อมระบบอนุมัติผู้ใช้" }],
+        skills: "ทักษะ", langs: "ภาษา", contact: "ติดต่อ", exp: "ประสบการณ์", edu: "การศึกษา", proj: "โปรเจกต์", certs: "ใบรับรอง",
+        tabCv: "CV", tabHub: "Member Hub",
+        hubTitle: "ฮับสมาชิกที่ได้รับอนุมัติ", hubDesc: "สำหรับบัญชีที่แอดมินอนุมัติแล้วเท่านั้น",
+        hubChatNote: "จะเปิดใช้แชตจำกัดโควตาหลังเชื่อมพร็อกซี", hubImgNote: "จำกัดจำนวนสร้างภาพรายวัน",
+        edit: "แก้ไข CV", clientsBtn: "จัดการลูกค้า", print: "PDF", export: "JSON", importJson: "นำเข้า",
+        save: "บันทึก", reset: "รีเซ็ต", close: "ปิด", cancel: "ยกเลิก",
+        editorTitle: "แก้ไข CV", clientsTitle: "จัดการสิทธิ์ลูกค้า",
+        addClient: "เพิ่ม (อนุมัติ)", photoUpload: "อัปโหลดรูป", photoUrl: "ลิงก์รูป",
+        inName: "ชื่อ", inRole: "ตำแหน่ง", inContact: "ติดต่อ", inSkills: "ทักษะ", inLangs: "ภาษา",
+        inCerts: "ใบรับรอง", inLinks: "ลิงก์", inBio: "ประวัติ", inExp: "ประสบการณ์", inEdu: "การศึกษา", inProj: "โปรเจกต์",
+        th: "TH", mm: "MM", guestPill: "เข้าสู่ระบบ", guestMenu: "ผู้เยี่ยมชม", ownerTag: "แอดมิน", clientTag: "อนุมัติแล้ว",
+        pendingTag: "รออนุมัติ", bannedTag: "ถูกแบน", removedTag: "ถูกถอด",
+        menuEdit: "แก้ไข CV", menuClients: "จัดการลูกค้า", menuSwitch: "สลับบัญชี", menuLogout: "ออก",
+        footer: "Developed by Tarbin · Firebase Portal",
+        bannerPending: "คำขอเข้าใช้งานอยู่ระหว่างรอแอดมินอนุมัติ",
+        bannerBanned: "บัญชีนี้ถูกระงับสิทธิ์", bannerRemoved: "สิทธิ์ถูกถอดออกแล้ว", bannerOk: "ได้รับสิทธิ์แล้ว",
+        savedMsg: "บันทึกแล้ว!", resetMsg: "รีเซ็ตแล้ว!", importedMsg: "นำเข้าแล้ว!",
+        clientAdded: "เพิ่มแล้ว", clientUpdated: "อัปเดตแล้ว", clientDeleted: "ลบแล้ว"
       },
       ar: {
-        badge: "سيرة سحابية", roleDefault: "تشخيص الأجهزة · أتمتة", bioDefault: "بناء أدوات ويب.", contactDefault: "tarbinguru@gmail.com",
-        expDefault: [{ title: "العمليات التقنية", period: "2026", detail: "فحوصات وتنسيق." }],
-        eduDefault: [{ title: "تعلم ذاتي", period: "2025 - 2026", detail: "ويب وأتمتة" }],
-        projDefault: [{ title: "سيرة متعددة اللغات", period: "HTML · Firebase", detail: "قراءة فقط." }],
+        badge: "سيرة سحابية", roleDefault: "تشخيص وأتمتة", bioDefault: "أدوات ويب.", contactDefault: "tarbinguru@gmail.com",
+        expDefault: [{ title: "العمليات", period: "2026", detail: "فحوصات." }],
+        eduDefault: [{ title: "تعلم ذاتي", period: "2025 - 2026", detail: "ويب." }],
+        projDefault: [{ title: "CV وبوابة", period: "HTML · Firebase", detail: "دخول بدعوة." }],
         skills: "المهارات", langs: "اللغات", contact: "التواصل", exp: "الخبرات", edu: "التعليم", proj: "المشاريع", certs: "الشهادات",
-        edit: "تعديل", print: "PDF", export: "JSON", importJson: "استيراد", save: "حفظ", reset: "افتراضي", close: "إغلاق", cancel: "إلغاء",
-        editorTitle: "محرر المالك", photoUpload: "رفع صورة", photoUrl: "رابط الصورة",
-        inName: "الاسم", inRole: "المسمى", inContact: "التواصل", inSkills: "المهارات", inLangs: "اللغات", inCerts: "الشهادات", inLinks: "الروابط", inBio: "نبذة",
+        tabCv: "CV", tabHub: "Hub", hubTitle: "مركز الأعضاء", hubDesc: "للموافق عليهم فقط.",
+        hubChatNote: "يتطلب بروكسي.", hubImgNote: "حد يومي.",
+        edit: "تعديل", clientsBtn: "العملاء", print: "PDF", export: "JSON", importJson: "استيراد",
+        save: "حفظ", reset: "افتراضي", close: "إغلاق", cancel: "إلغاء",
+        editorTitle: "محرر CV", clientsTitle: "إدارة العملاء", addClient: "إضافة",
+        photoUpload: "صورة", photoUrl: "رابط", inName: "الاسم", inRole: "الدور", inContact: "التواصل",
+        inSkills: "المهارات", inLangs: "اللغات", inCerts: "الشهادات", inLinks: "الروابط", inBio: "نبذة",
         inExp: "الخبرات", inEdu: "التعليم", inProj: "المشاريع",
-        th: "TH", mm: "MM", guestPill: "دخول", guestMenu: "زائر", ownerTag: "المالك", noRights: "بدون صلاحية",
-        menuEdit: "تعديل", menuSwitch: "تبديل", menuLogout: "خروج", footer: "Developed by Tarbin",
-        savedMsg: "تم الحفظ!", resetMsg: "تمت الاستعادة!", importedMsg: "تم التحميل.",
-        ownerOnly: "للمالك فقط.", loginFail: "فشل: ", saveFail: "فشل: "
+        th: "TH", mm: "MM", guestPill: "دخول", guestMenu: "زائر", ownerTag: "أدمن", clientTag: "مقبول",
+        pendingTag: "معلق", bannedTag: "محظور", removedTag: "محذوف",
+        menuEdit: "تعديل", menuClients: "العملاء", menuSwitch: "تبديل", menuLogout: "خروج",
+        footer: "Developed by Tarbin", bannerPending: "بانتظار الموافقة.", bannerBanned: "محظور.",
+        bannerRemoved: "تمت الإزالة.", bannerOk: "تمت الموافقة.", savedMsg: "تم!", resetMsg: "تم!", importedMsg: "تم!",
+        clientAdded: "تمت الإضافة.", clientUpdated: "تم التحديث.", clientDeleted: "تم الحذف."
       },
       ur: {
         badge: "لائیو CV", roleDefault: "ڈائیگنوسٹکس · آٹومیشن", bioDefault: "ویب ٹولز۔", contactDefault: "tarbinguru@gmail.com",
-        expDefault: [{ title: "تکنیکی کام", period: "2026", detail: "تشخیص۔" }],
-        eduDefault: [{ title: "سیلف لرننگ", period: "2025 - 2026", detail: "ویب اور آٹومیشن" }],
-        projDefault: [{ title: "کثیر لسانی CV", period: "HTML · Firebase", detail: "صرف پڑھنے کے لیے۔" }],
+        expDefault: [{ title: "آپریشنز", period: "2026", detail: "تشخیص۔" }],
+        eduDefault: [{ title: "سیلف لرننگ", period: "2025 - 2026", detail: "ویب۔" }],
+        projDefault: [{ title: "CV پورٹل", period: "HTML · Firebase", detail: "منظوری درکار۔" }],
         skills: "مہارتیں", langs: "زبانیں", contact: "رابطہ", exp: "تجربہ", edu: "تعلیم", proj: "پروجیکٹس", certs: "سرٹیفکیٹس",
-        edit: "ترمیم", print: "PDF", export: "JSON", importJson: "امپورٹ", save: "محفوظ", reset: "ری سیٹ", close: "بند", cancel: "منسوخ",
-        editorTitle: "مالک ایڈیٹر", photoUpload: "تصویر", photoUrl: "لنک",
-        inName: "نام", inRole: "عہدہ", inContact: "رابطہ", inSkills: "مہارتیں", inLangs: "زبانیں", inCerts: "سرٹیفکیٹس", inLinks: "لنکس", inBio: "تعارف",
+        tabCv: "CV", tabHub: "Hub", hubTitle: "ممبر حب", hubDesc: "صرف منظور شدہ اکاؤنٹس۔",
+        hubChatNote: "پراکسی درکار۔", hubImgNote: "روزانہ حد۔",
+        edit: "ترمیم", clientsBtn: "کلائنٹس", print: "PDF", export: "JSON", importJson: "امپورٹ",
+        save: "محفوظ", reset: "ری سیٹ", close: "بند", cancel: "منسوخ",
+        editorTitle: "CV ایڈیٹر", clientsTitle: "کلائنٹ مینجر", addClient: "شامل کریں",
+        photoUpload: "تصویر", photoUrl: "لنک", inName: "نام", inRole: "عہدہ", inContact: "رابطہ",
+        inSkills: "مہارتیں", inLangs: "زبانیں", inCerts: "سرٹیفکیٹس", inLinks: "لنکس", inBio: "تعارف",
         inExp: "تجربہ", inEdu: "تعلیم", inProj: "پروجیکٹس",
-        th: "TH", mm: "MM", guestPill: "لاگ ان", guestMenu: "مہمان", ownerTag: "مالک", noRights: "اجازت نہیں",
-        menuEdit: "ترمیم", menuSwitch: "تبدیل", menuLogout: "لاگ آؤٹ", footer: "Developed by Tarbin",
-        savedMsg: "محفوظ!", resetMsg: "ری سیٹ!", importedMsg: "لوڈ ہو گیا۔",
-        ownerOnly: "صرف مالک۔", loginFail: "ناکامی: ", saveFail: "ناکامی: "
+        th: "TH", mm: "MM", guestPill: "لاگ ان", guestMenu: "مہمان", ownerTag: "ایڈمن", clientTag: "منظور",
+        pendingTag: "زیر التواء", bannedTag: "پابندی", removedTag: "ہٹا دیا",
+        menuEdit: "ترمیم", menuClients: "کلائنٹس", menuSwitch: "تبدیل", menuLogout: "لاگ آؤٹ",
+        footer: "Developed by Tarbin", bannerPending: "منظوری زیر التواء ہے۔", bannerBanned: "پابندی ہے۔",
+        bannerRemoved: "رسائی ختم۔", bannerOk: "منظور شدہ۔", savedMsg: "محفوظ!", resetMsg: "ری سیٹ!", importedMsg: "لوڈ!",
+        clientAdded: "شامل ہو گیا۔", clientUpdated: "اپ ڈیٹ۔", clientDeleted: "حذف۔"
       }
     };
 
     const DEFAULT_CV = {
       name: "Tarbin (TK)", photo: FALLBACK_AVATAR, role: "", bio: "", contact: "",
       skills: ["HTML/CSS/JS", "Python", "FFmpeg", "Edge-TTS", "GitHub Pages"],
-      langs: ["Myanmar", "English", "Thai"],
-      certs: ["Firebase Auth & Firestore Setup"],
+      langs: ["Myanmar", "English", "Thai"], certs: ["Firebase Auth & Firestore Setup"],
       links: [{ label: "GitHub", url: "https://github.com/tarbinguru" }],
       exp: [], edu: [], proj: []
     };
 
-    let currentLang = "my", cloudCv = null, isOwner = false, draftPhoto = FALLBACK_AVATAR;
+    let currentLang = "my", cloudCv = null, isOwner = false, isApprovedClient = false;
+    let accessState = "guest", activeTab = "cv", draftPhoto = FALLBACK_AVATAR;
 
     const app = initializeApp(FIREBASE_CONFIG);
     const auth = getAuth(app);
@@ -538,73 +567,85 @@
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
 
+    const normEmail = (e = "") => e.trim().toLowerCase();
     const esc = (s = "") => String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     const safeUrl = (u = "") => /^https?:\/\//i.test(u.trim()) ? u.trim() : "#";
 
     function getActiveCv() {
       const t = I18N[currentLang], b = cloudCv || DEFAULT_CV;
       return {
-        name: b.name || DEFAULT_CV.name,
-        photo: b.photo || FALLBACK_AVATAR,
-        role: b.role || t.roleDefault,
-        bio: b.bio || t.bioDefault,
-        contact: b.contact || t.contactDefault,
-        skills: (b.skills && b.skills.length) ? b.skills : DEFAULT_CV.skills,
-        langs: (b.langs && b.langs.length) ? b.langs : DEFAULT_CV.langs,
-        certs: (b.certs && b.certs.length) ? b.certs : DEFAULT_CV.certs,
-        links: (b.links && b.links.length) ? b.links : DEFAULT_CV.links,
-        exp: (b.exp && b.exp.length) ? b.exp : t.expDefault,
-        edu: (b.edu && b.edu.length) ? b.edu : t.eduDefault,
-        proj: (b.proj && b.proj.length) ? b.proj : t.projDefault
+        name: b.name || DEFAULT_CV.name, photo: b.photo || FALLBACK_AVATAR,
+        role: b.role || t.roleDefault, bio: b.bio || t.bioDefault, contact: b.contact || t.contactDefault,
+        skills: b.skills?.length ? b.skills : DEFAULT_CV.skills,
+        langs: b.langs?.length ? b.langs : DEFAULT_CV.langs,
+        certs: b.certs?.length ? b.certs : DEFAULT_CV.certs,
+        links: b.links?.length ? b.links : DEFAULT_CV.links,
+        exp: b.exp?.length ? b.exp : t.expDefault,
+        edu: b.edu?.length ? b.edu : t.eduDefault,
+        proj: b.proj?.length ? b.proj : t.projDefault
       };
     }
 
     function updateClocks() {
-      const now = new Date(), t = I18N[currentLang];
-      const opts = { hour: "2-digit", minute: "2-digit", hour12: false };
+      const now = new Date(), t = I18N[currentLang], opts = { hour: "2-digit", minute: "2-digit", hour12: false };
       document.getElementById("thClock").textContent = `${t.th} ${new Intl.DateTimeFormat("en-GB", { ...opts, timeZone: "Asia/Bangkok" }).format(now)}`;
       document.getElementById("mmClock").textContent = `${t.mm} ${new Intl.DateTimeFormat("en-GB", { ...opts, timeZone: "Asia/Yangon" }).format(now)}`;
+    }
+
+    const renderList = items => (items || []).map(x => `<div class="item"><div class="item-top"><span>${esc(x.title)}</span><span class="meta">${esc(x.period)}</span></div><div class="bio">${esc(x.detail)}</div></div>`).join("");
+
+    function renderBanner() {
+      const t = I18N[currentLang], banner = document.getElementById("accessBanner");
+      banner.className = "access-banner";
+      if (isOwner) { banner.textContent = `${t.ownerTag}: ${t.bannerOk}`; banner.classList.add("show", "ok"); }
+      else if (accessState === "approved") { banner.textContent = `${t.clientTag}: ${t.bannerOk}`; banner.classList.add("show", "ok"); }
+      else if (accessState === "pending") { banner.textContent = t.bannerPending; banner.classList.add("show", "pending"); }
+      else if (accessState === "banned") { banner.textContent = t.bannerBanned; banner.classList.add("show", "banned"); }
+      else if (accessState === "removed") { banner.textContent = t.bannerRemoved; banner.classList.add("show", "pending"); }
     }
 
     function renderAccountPill() {
       const t = I18N[currentLang], user = auth.currentUser;
       const avatarEl = document.getElementById("pillAvatar"), labelEl = document.getElementById("pillLabel");
+      const roleLabel = isOwner ? t.ownerTag : isApprovedClient ? t.clientTag : accessState === "pending" ? t.pendingTag : accessState === "banned" ? t.bannedTag : t.guestMenu;
       if (user) {
         avatarEl.innerHTML = `<img src="${esc(user.photoURL || FALLBACK_AVATAR)}" alt="avatar" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
         labelEl.textContent = user.displayName || user.email.split("@")[0];
         document.getElementById("menuName").textContent = user.displayName || "Account";
-        document.getElementById("menuEmail").textContent = `${user.email} · ${isOwner ? t.ownerTag : t.noRights}`;
+        document.getElementById("menuEmail").textContent = `${user.email} · ${roleLabel}`;
         document.getElementById("menuLogoutBtn").style.display = "flex";
         document.getElementById("menuEditBtn").style.display = isOwner ? "flex" : "none";
-        document.getElementById("authStatus").textContent = `${user.email} (${isOwner ? t.ownerTag : t.noRights})`;
+        document.getElementById("menuClientsBtn").style.display = isOwner ? "flex" : "none";
+        document.getElementById("authStatus").textContent = `${user.email} (${roleLabel})`;
       } else {
-        avatarEl.textContent = "TK";
-        labelEl.textContent = t.guestPill;
-        document.getElementById("menuName").textContent = t.guestMenu;
-        document.getElementById("menuEmail").textContent = "Firebase Auth";
+        avatarEl.textContent = "TK"; labelEl.textContent = t.guestPill;
+        document.getElementById("menuName").textContent = t.guestMenu; document.getElementById("menuEmail").textContent = "Firebase Auth";
         document.getElementById("menuLogoutBtn").style.display = "none";
         document.getElementById("menuEditBtn").style.display = "none";
+        document.getElementById("menuClientsBtn").style.display = "none";
         document.getElementById("authStatus").textContent = t.guestMenu;
       }
       document.getElementById("lblMenuEdit").textContent = t.menuEdit;
+      document.getElementById("lblMenuClients").textContent = t.menuClients;
       document.getElementById("lblMenuSwitch").textContent = t.menuSwitch;
       document.getElementById("lblMenuLogout").textContent = t.menuLogout;
     }
 
-    const renderList = items => (items || []).map(x => `<div class="item"><div class="item-top"><span>${esc(x.title)}</span><span class="meta">${esc(x.period)}</span></div><div class="bio">${esc(x.detail)}</div></div>`).join("");
-
     function render() {
       const rtl = currentLang === "ar" || currentLang === "ur";
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = rtl ? "rtl" : "ltr";
+      document.documentElement.lang = currentLang; document.documentElement.dir = rtl ? "rtl" : "ltr";
       const t = I18N[currentLang], cv = getActiveCv();
 
       for (const [id, val] of [
         ["statusBadge", t.badge], ["lblSkills", t.skills], ["lblLangs", t.langs], ["lblContact", t.contact],
         ["lblExp", t.exp], ["lblEdu", t.edu], ["lblProj", t.proj], ["lblCerts", t.certs],
-        ["toggleEditBtn", t.edit], ["printBtn", t.print], ["exportJsonBtn", t.export], ["importJsonBtn", t.importJson],
+        ["tabCvBtn", t.tabCv], ["tabHubBtn", t.tabHub], ["hubTitle", t.hubTitle], ["hubDesc", t.hubDesc],
+        ["hubChatNote", t.hubChatNote], ["hubImgNote", t.hubImgNote],
+        ["toggleEditBtn", t.edit], ["openClientsBtn", t.clientsBtn], ["printBtn", t.print],
+        ["exportJsonBtn", t.export], ["importJsonBtn", t.importJson],
         ["saveCvBtn", t.save], ["resetCvBtn", t.reset], ["closeModalBtn", t.close], ["cancelModalBtn", t.cancel],
-        ["editorTitle", t.editorTitle], ["lblPhotoUpload", t.photoUpload], ["lblPhotoUrl", t.photoUrl],
+        ["editorTitle", t.editorTitle], ["clientsTitle", t.clientsTitle], ["addClientBtn", t.addClient],
+        ["closeClientsBtn", t.close], ["lblPhotoUpload", t.photoUpload], ["lblPhotoUrl", t.photoUrl],
         ["lblInName", t.inName], ["lblInRole", t.inRole], ["lblInContact", t.inContact],
         ["lblInSkills", t.inSkills], ["lblInLangs", t.inLangs], ["lblInCerts", t.inCerts], ["lblInLinks", t.inLinks],
         ["lblInBio", t.inBio], ["lblInExp", t.inExp], ["lblInEdu", t.inEdu], ["lblInProj", t.inProj],
@@ -622,28 +663,142 @@
       document.getElementById("projList").innerHTML = renderList(cv.proj);
 
       document.getElementById("toggleEditBtn").style.display = isOwner ? "" : "none";
+      document.getElementById("openClientsBtn").style.display = isOwner ? "" : "none";
       document.getElementById("importJsonBtn").style.display = isOwner ? "" : "none";
-      if (!isOwner) closeEditorModal();
+
+      const canHub = isOwner || isApprovedClient;
+      if (!canHub && activeTab === "hub") activeTab = "cv";
+      document.getElementById("tabCvBtn").classList.toggle("active", activeTab === "cv");
+      document.getElementById("tabHubBtn").classList.toggle("active", activeTab === "hub");
+      document.getElementById("cvView").style.display = activeTab === "cv" ? "" : "none";
+      document.getElementById("hubView").style.display = activeTab === "hub" ? "" : "none";
+
+      if (!isOwner) {
+        document.getElementById("editorModal").classList.remove("open");
+        document.getElementById("clientsModal").classList.remove("open");
+      }
+      renderBanner();
       renderAccountPill();
       updateClocks();
     }
 
     async function loadCloudCv() {
-      try {
-        const snap = await getDoc(doc(db, ...DOC_PATH));
-        if (snap.exists()) cloudCv = snap.data();
-      } catch (e) { console.warn(e); }
+      try { const snap = await getDoc(doc(db, ...DOC_PATH)); if (snap.exists()) cloudCv = snap.data(); } catch (e) { console.warn(e); }
       render();
     }
 
+    async function checkClientAccess(user) {
+      if (!user?.email) { isOwner = false; isApprovedClient = false; accessState = "guest"; return; }
+      const email = normEmail(user.email);
+      isOwner = ADMIN_EMAILS.map(normEmail).includes(email);
+      if (isOwner) { isApprovedClient = true; accessState = "admin"; return; }
+
+      try {
+        const ref = doc(db, "client_access", email);
+        const snap = await getDoc(ref);
+        if (!snap.exists()) {
+          await setDoc(ref, { email, name: user.displayName || "", status: "pending", createdAt: serverTimestamp() });
+          accessState = "pending"; isApprovedClient = false;
+        } else {
+          const st = snap.data().status || "pending";
+          accessState = st; isApprovedClient = st === "approved";
+        }
+      } catch (e) { console.warn(e); accessState = "pending"; isApprovedClient = false; }
+    }
+
+    // Admin Client Manager
+    async function loadClientsList() {
+      if (!isOwner) return;
+      const box = document.getElementById("clientListBox");
+      box.innerHTML = "<div class='meta'>Loading...</div>";
+      const snap = await getDocs(collection(db, "client_access"));
+      const rows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (!rows.length) { box.innerHTML = "<div class='meta'>No clients yet.</div>"; return; }
+
+      box.innerHTML = rows.map(r => `
+        <div class="client-row">
+          <div>
+            <strong>${esc(r.email || r.id)}</strong>
+            <span class="st-pill st-${esc(r.status || "pending")}">${esc(r.status || "pending")}</span>
+            ${r.note ? `<div class="meta">${esc(r.note)}</div>` : ""}
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button class="btn sm primary" data-act="approve" data-email="${esc(r.id)}">Approve</button>
+            <button class="btn sm ghost" data-act="remove" data-email="${esc(r.id)}">Remove</button>
+            <button class="btn sm warn" data-act="ban" data-email="${esc(r.id)}">Ban</button>
+            <button class="btn sm danger" data-act="delete" data-email="${esc(r.id)}">Delete</button>
+          </div>
+        </div>
+      `).join("");
+
+      box.querySelectorAll("button[data-act]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const email = btn.dataset.email, act = btn.dataset.act, ref = doc(db, "client_access", email);
+          const t = I18N[currentLang];
+          if (act === "approve") { await updateDoc(ref, { status: "approved", updatedAt: serverTimestamp() }); document.getElementById("clientToast").textContent = t.clientUpdated; }
+          if (act === "remove") { await updateDoc(ref, { status: "removed", updatedAt: serverTimestamp() }); document.getElementById("clientToast").textContent = t.clientUpdated; }
+          if (act === "ban") { await updateDoc(ref, { status: "banned", updatedAt: serverTimestamp() }); document.getElementById("clientToast").textContent = t.clientUpdated; }
+          if (act === "delete") { await deleteDoc(ref); document.getElementById("clientToast").textContent = t.clientDeleted; }
+          loadClientsList();
+        });
+      });
+    }
+
+    function openClientsModal() {
+      if (!isOwner) return;
+      document.getElementById("clientToast").textContent = "";
+      document.getElementById("clientsModal").classList.add("open");
+      loadClientsList();
+    }
+
+    document.getElementById("addClientBtn").addEventListener("click", async () => {
+      if (!isOwner) return;
+      const email = normEmail(document.getElementById("inClientEmail").value);
+      const note = document.getElementById("inClientNote").value.trim();
+      if (!email.includes("@")) return alert("Valid email required");
+      await setDoc(doc(db, "client_access", email), { email, note, status: "approved", updatedAt: serverTimestamp() }, { merge: true });
+      document.getElementById("inClientEmail").value = "";
+      document.getElementById("inClientNote").value = "";
+      document.getElementById("clientToast").textContent = I18N[currentLang].clientAdded;
+      loadClientsList();
+    });
+    document.getElementById("refreshClientsBtn").addEventListener("click", loadClientsList);
+    document.getElementById("closeClientsBtn").addEventListener("click", () => document.getElementById("clientsModal").classList.remove("open"));
+    document.getElementById("openClientsBtn").addEventListener("click", openClientsModal);
+    document.getElementById("menuClientsBtn").addEventListener("click", openClientsModal);
+
+    // Tabs
+    document.getElementById("tabCvBtn").addEventListener("click", () => { activeTab = "cv"; render(); });
+    document.getElementById("tabHubBtn").addEventListener("click", () => {
+      if (!isOwner && !isApprovedClient) return alert(I18N[currentLang].bannerPending);
+      activeTab = "hub"; render();
+    });
+
+    // Account Menu & Auth
+    const accountMenu = document.getElementById("accountMenu");
+    document.getElementById("accountPillBtn").addEventListener("click", e => { e.stopPropagation(); accountMenu.classList.toggle("open"); });
+    document.addEventListener("click", () => accountMenu.classList.remove("open"));
+
+    async function switchOrLogin() {
+      try { if (auth.currentUser) await signOut(auth); await signInWithPopup(auth, provider); }
+      catch (e) { alert(e.message); }
+    }
+    document.getElementById("menuSwitchBtn").addEventListener("click", switchOrLogin);
+    document.getElementById("menuLogoutBtn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, async user => {
+      await checkClientAccess(user);
+      render();
+    });
+
+    // CV Editor
     function openEditorModal() {
       const cv = getActiveCv();
       draftPhoto = cv.photo || FALLBACK_AVATAR;
       document.getElementById("previewPhoto").src = draftPhoto;
       document.getElementById("inPhotoUrl").value = draftPhoto.startsWith("data:") ? "" : draftPhoto;
       document.getElementById("inPhotoFile").value = "";
-      document.getElementById("inName").value = cv.name;
-      document.getElementById("inRole").value = cv.role;
+      document.getElementById("inName").value = cv.name; document.getElementById("inRole").value = cv.role;
       document.getElementById("inContact").value = cv.contact;
       document.getElementById("inSkills").value = cv.skills.join(", ");
       document.getElementById("inLangs").value = cv.langs.join(", ");
@@ -660,12 +815,10 @@
     const closeEditorModal = () => document.getElementById("editorModal").classList.remove("open");
     const splitCsv = id => document.getElementById(id).value.split(",").map(s => s.trim()).filter(Boolean);
     const parseLines = txt => txt.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
-      const [title = "", period = "", detail = ""] = line.split("|").map(s => s.trim());
-      return { title, period, detail };
+      const [title = "", period = "", detail = ""] = line.split("|").map(s => s.trim()); return { title, period, detail };
     });
     const parseLinks = txt => txt.split(",").map(s => s.trim()).filter(Boolean).map(part => {
-      const [label = "Link", url = ""] = part.split("|").map(s => s.trim());
-      return { label, url };
+      const [label = "Link", url = ""] = part.split("|").map(s => s.trim()); return { label, url };
     });
 
     function compressImageFile(file) {
@@ -674,12 +827,10 @@
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const maxSize = 280;
-            let { width, height } = img;
+            const maxSize = 280; let { width, height } = img;
             if (width > height && width > maxSize) { height = Math.round(height * maxSize / width); width = maxSize; }
             else if (height > maxSize) { width = Math.round(width * maxSize / height); height = maxSize; }
-            const canvas = document.createElement("canvas");
-            canvas.width = width; canvas.height = height;
+            const canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height;
             canvas.getContext("2d").drawImage(img, 0, 0, width, height);
             resolve(canvas.toDataURL("image/jpeg", 0.72));
           };
@@ -689,118 +840,68 @@
       });
     }
 
-    const accountMenu = document.getElementById("accountMenu");
-    document.getElementById("accountPillBtn").addEventListener("click", e => { e.stopPropagation(); accountMenu.classList.toggle("open"); });
-    document.addEventListener("click", () => accountMenu.classList.remove("open"));
-
-    async function switchOrLogin() {
-      const t = I18N[currentLang];
-      try {
-        if (auth.currentUser) await signOut(auth);
-        await signInWithPopup(auth, provider);
-      } catch (e) { alert(t.loginFail + e.message); }
-    }
-
-    document.getElementById("menuSwitchBtn").addEventListener("click", switchOrLogin);
-    document.getElementById("menuLogoutBtn").addEventListener("click", () => signOut(auth));
-    document.getElementById("menuEditBtn").addEventListener("click", () => isOwner && openEditorModal());
-
-    onAuthStateChanged(auth, user => {
-      const email = user?.email?.toLowerCase() || "";
-      isOwner = ADMIN_EMAILS.map(e => e.toLowerCase()).includes(email);
+    document.querySelectorAll(".lang-btn").forEach(btn => btn.addEventListener("click", () => {
+      currentLang = btn.dataset.lang;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b === btn));
       render();
-    });
-
-    document.querySelectorAll(".lang-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentLang = btn.dataset.lang;
-        document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b === btn));
-        render();
-      });
-    });
+    }));
 
     document.getElementById("toggleEditBtn").addEventListener("click", () => isOwner && openEditorModal());
+    document.getElementById("menuEditBtn").addEventListener("click", () => isOwner && openEditorModal());
     document.getElementById("closeModalBtn").addEventListener("click", closeEditorModal);
     document.getElementById("cancelModalBtn").addEventListener("click", closeEditorModal);
     document.getElementById("editorModal").addEventListener("click", e => { if (e.target.id === "editorModal") closeEditorModal(); });
+    document.getElementById("clientsModal").addEventListener("click", e => { if (e.target.id === "clientsModal") e.target.classList.remove("open"); });
 
     document.getElementById("inPhotoFile").addEventListener("change", async e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      draftPhoto = await compressImageFile(file);
-      document.getElementById("previewPhoto").src = draftPhoto;
-      document.getElementById("inPhotoUrl").value = "";
+      const f = e.target.files?.[0]; if (!f) return;
+      draftPhoto = await compressImageFile(f); document.getElementById("previewPhoto").src = draftPhoto; document.getElementById("inPhotoUrl").value = "";
     });
     document.getElementById("inPhotoUrl").addEventListener("input", e => {
-      const val = e.target.value.trim();
-      if (val) { draftPhoto = val; document.getElementById("previewPhoto").src = val; }
+      const v = e.target.value.trim(); if (v) { draftPhoto = v; document.getElementById("previewPhoto").src = v; }
     });
 
     document.getElementById("saveCvBtn").addEventListener("click", async () => {
-      const t = I18N[currentLang];
-      if (!isOwner) return alert(t.ownerOnly);
+      if (!isOwner) return;
       const nextData = {
         name: document.getElementById("inName").value.trim() || DEFAULT_CV.name,
         photo: document.getElementById("inPhotoUrl").value.trim() || draftPhoto || FALLBACK_AVATAR,
-        role: document.getElementById("inRole").value.trim(),
-        contact: document.getElementById("inContact").value.trim(),
-        skills: splitCsv("inSkills"),
-        langs: splitCsv("inLangs"),
-        certs: splitCsv("inCerts"),
-        links: parseLinks(document.getElementById("inLinks").value),
-        bio: document.getElementById("inBio").value.trim(),
-        exp: parseLines(document.getElementById("inExp").value),
-        edu: parseLines(document.getElementById("inEdu").value),
+        role: document.getElementById("inRole").value.trim(), contact: document.getElementById("inContact").value.trim(),
+        skills: splitCsv("inSkills"), langs: splitCsv("inLangs"), certs: splitCsv("inCerts"),
+        links: parseLinks(document.getElementById("inLinks").value), bio: document.getElementById("inBio").value.trim(),
+        exp: parseLines(document.getElementById("inExp").value), edu: parseLines(document.getElementById("inEdu").value),
         proj: parseLines(document.getElementById("inProj").value)
       };
-      try {
-        await setDoc(doc(db, ...DOC_PATH), nextData);
-        cloudCv = nextData;
-        document.getElementById("toastMsg").textContent = t.savedMsg;
-        render();
-      } catch (e) { alert(t.saveFail + e.message); }
+      await setDoc(doc(db, ...DOC_PATH), nextData);
+      cloudCv = nextData; document.getElementById("toastMsg").textContent = I18N[currentLang].savedMsg; render();
     });
 
     document.getElementById("resetCvBtn").addEventListener("click", async () => {
+      if (!isOwner) return;
       const t = I18N[currentLang];
-      if (!isOwner) return alert(t.ownerOnly);
       const fresh = {
         name: DEFAULT_CV.name, photo: FALLBACK_AVATAR, role: t.roleDefault, bio: t.bioDefault, contact: t.contactDefault,
         skills: DEFAULT_CV.skills, langs: DEFAULT_CV.langs, certs: DEFAULT_CV.certs, links: DEFAULT_CV.links,
         exp: t.expDefault, edu: t.eduDefault, proj: t.projDefault
       };
-      try {
-        await setDoc(doc(db, ...DOC_PATH), fresh);
-        cloudCv = fresh; openEditorModal();
-        document.getElementById("toastMsg").textContent = t.resetMsg;
-        render();
-      } catch (e) { alert(t.saveFail + e.message); }
+      await setDoc(doc(db, ...DOC_PATH), fresh);
+      cloudCv = fresh; openEditorModal(); document.getElementById("toastMsg").textContent = t.resetMsg; render();
     });
 
     document.getElementById("printBtn").addEventListener("click", () => window.print());
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(getActiveCv(), null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = "cv-backup.json"; a.click();
-      URL.revokeObjectURL(url);
+      const url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = "cv-backup.json"; a.click(); URL.revokeObjectURL(url);
     });
     document.getElementById("importJsonBtn").addEventListener("click", () => document.getElementById("importJsonFile").click());
     document.getElementById("importJsonFile").addEventListener("change", async e => {
-      const file = e.target.files?.[0];
-      if (!file || !isOwner) return;
-      try {
-        const parsed = JSON.parse(await file.text());
-        cloudCv = { ...DEFAULT_CV, ...parsed };
-        openEditorModal();
-        document.getElementById("toastMsg").textContent = I18N[currentLang].importedMsg;
-        render();
-      } catch { alert("Invalid JSON"); }
+      const f = e.target.files?.[0]; if (!f || !isOwner) return;
+      try { cloudCv = { ...DEFAULT_CV, ...JSON.parse(await f.text()) }; openEditorModal(); document.getElementById("toastMsg").textContent = I18N[currentLang].importedMsg; render(); }
+      catch { alert("Invalid JSON"); }
     });
 
-    render();
-    loadCloudCv();
-    setInterval(updateClocks, 1000);
+    render(); loadCloudCv(); setInterval(updateClocks, 1000);
   </script>
 </body>
 </html>
